@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 3-1｜オンライン版（4ページ）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --key:#1F4E9C; --vb:#0E7A54; --ng:#B5273F;
+    --ink:#16202B; --mut:#55616D; --rule:#D7DDE3; --paper:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#E9ECEF;color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .en{font-family:"Lexend","Segoe UI",Verdana,sans-serif;}
+
+  .sheet{width:210mm;min-height:297mm;margin:8mm auto;padding:7mm 8mm 8mm;
+    background:var(--paper);box-shadow:0 2px 12px rgba(0,0,0,.13);
+    page-break-after:always;position:relative;display:flex;flex-direction:column;}
+  .sheet:last-of-type{page-break-after:auto;}
+
+  .head{display:flex;align-items:flex-end;justify-content:space-between;
+    border-bottom:2.5px solid var(--key);padding-bottom:3px;margin-bottom:7px;flex:none;}
+  .head .tag{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:19pt;color:var(--key);}
+  .head .tag small{font-size:11pt;font-weight:700;color:var(--mut);margin-left:8px;}
+  .head .sub{font-size:9.5pt;color:var(--mut);text-align:right;line-height:1.4;}
+  .head .sub b{color:var(--ink);}
+  .name{display:inline-block;border:1px solid var(--rule);font-size:9.5pt;color:var(--mut);
+    padding:2px 10px;border-radius:3px;white-space:nowrap;margin-top:3px;}
+
+  .hint{background:#F5F8FB;border-left:4px solid #9AB4D6;border-radius:3px;
+    padding:2px 11px;margin:0 0 3px;font-size:9pt;line-height:1.4;color:#2A3742;}
+  .hint b{color:var(--key);}
+  .hero{display:flex;align-items:center;gap:11px;margin:0 0 6px;
+    background:linear-gradient(100deg,#1F4E9C 0%,#2E68C4 62%,#3C7BDC 100%);
+    border-radius:7px;padding:4px 14px;color:#fff;}
+  .hero .star{position:relative;flex:none;width:60px;height:60px;
+    display:flex;align-items:center;justify-content:center;}
+  .hero .star svg{width:60px;height:60px;color:#FFD34D;}
+  .hero .star span{position:absolute;font-family:"Zen Maru Gothic",sans-serif;
+    font-weight:900;font-size:13pt;color:#1F4E9C;line-height:1;}
+  .hero .mid{flex:1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+  .hero .lbl{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:9pt;
+    background:#FFD34D;color:#1F4E9C;border-radius:11px;padding:0 9px;flex-basis:100%;
+    align-self:flex-start;width:max-content;}
+  .hero .big{font-family:"Lexend",sans-serif;font-weight:700;font-size:20pt;line-height:1.15;}
+  .hero .jp{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:11.5pt;}
+
+  .stepnum{display:inline-flex;align-items:center;justify-content:center;
+    width:19px;height:19px;border-radius:50%;background:var(--key);color:#fff;
+    font-size:9.5pt;font-weight:700;margin-right:7px;flex:none;}
+  h3.st{font-family:"Zen Maru Gothic",sans-serif;font-size:11.5pt;font-weight:900;
+    color:var(--key);margin:0 0 2px;display:flex;align-items:center;line-height:1.25;}
+  /* 会話本文の中の 大事な表現 */
+  .kf{color:var(--gv);font-weight:700;}
+  .blk-sec{margin-bottom:8px;}
+  .blk-sec + .blk-sec{border-top:1px solid var(--rule);padding-top:6px;}
+  .talk{font-size:10.5pt;line-height:1.55;margin:0 0 3px;}
+  .talk b{background:linear-gradient(transparent 60%, rgba(255,215,0,.6) 60%);}
+  .talk .en{font-weight:600;}
+
+  .exbox{border:2px solid var(--key);border-radius:5px;padding:3px 13px;margin:2px 0;}
+  .exline{display:flex;align-items:baseline;gap:12px;padding:0;}
+  .exline .s{font-size:13pt;font-weight:600;}
+  .exline .t{font-size:10.5pt;color:var(--mut);}
+
+  .blocks{display:flex;align-items:stretch;gap:6px;margin:2px 0;flex-wrap:wrap;}
+  .blk{border-radius:6px;padding:2px 12px;text-align:center;min-width:72px;}
+  .blk .w{font-size:13pt;font-weight:700;line-height:1.15;}
+  .blk .r{font-size:8pt;margin-top:0;opacity:.88;}
+  .blk.fill{background:var(--key);color:#fff;}
+  .blk.line{border:2px dashed var(--key);color:var(--key);}
+  .plus{align-self:center;font-size:13pt;color:var(--mut);font-weight:700;}
+
+  /* 文法項目カード（1パートに複数項目があるとき） */
+  .gitem{border:2px solid var(--key);border-radius:6px;padding:4px 12px 6px;margin:4px 0;}
+  .gitem.b2{border-color:var(--gv);}
+  .gitem .gh{display:flex;align-items:center;gap:7px;font-weight:700;font-size:11pt;
+    color:var(--key);margin-bottom:3px;}
+  .gitem.b2 .gh{color:var(--gv);}
+  .gitem .gh .gn{font-size:13pt;line-height:1;}
+  .gitem .gh small{font-weight:500;font-size:9.5pt;color:var(--mut);margin-left:2px;}
+  .gmap{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+    background:rgba(31,78,156,.07);border-radius:5px;padding:3px 10px;margin:2px 0 4px;}
+  .gitem.b2 .gmap{background:rgba(194,24,91,.07);}
+  .gmap .j{font-size:11pt;font-weight:700;color:var(--ink);}
+  .gmap .ar{font-size:12pt;color:var(--mut);font-weight:700;}
+  .gmap .e{font-family:"Lexend",sans-serif;font-size:12pt;font-weight:700;color:var(--key);}
+  .gitem.b2 .gmap .e{color:var(--gv);}
+  .gmap.solo{margin:4px 0 5px;padding:5px 12px;}
+  .gnote{font-size:9.5pt;color:var(--mut);line-height:1.6;margin-top:2px;}
+  .gnote b{color:var(--ng);}
+  .eqbox{background:rgba(31,78,156,.07);border-left:5px solid var(--key);
+    padding:3px 14px;margin:2px 0;font-size:10.5pt;line-height:1.45;}
+  .eqbox .eq{font-family:"Lexend",sans-serif;font-size:12.5pt;font-weight:600;}
+
+  table.kind{width:100%;border-collapse:collapse;font-size:9pt;margin:3px 0;}
+  table.kind th,table.kind td{border:1px solid var(--rule);padding:0.5px 10px;text-align:left;}
+  table.kind thead th{background:#EEF2F8;color:var(--key);font-size:9.5pt;font-weight:700;}
+  table.kind td.k{width:26%;font-weight:700;}
+  table.kind td.k svg{margin-right:5px;color:var(--key);}
+  table.kind td.e{font-family:"Lexend",sans-serif;font-weight:600;font-size:10.5pt;}
+  table.kind td.e u{text-decoration-color:var(--key);text-decoration-thickness:2px;text-underline-offset:2px;}
+  table.kind td.j{width:27%;color:var(--mut);font-size:10pt;}
+
+  .judge{display:flex;gap:9px;margin:3px 0;}
+  .judge .col{flex:1;border-radius:5px;overflow:hidden;border:2px solid;}
+  .judge .col.yes{border-color:var(--key);}
+  .judge .col.no{border-color:var(--vb);}
+  .judge .ttl{padding:2px 11px;font-weight:700;font-size:10pt;color:#fff;display:flex;align-items:center;gap:8px;}
+  .judge .yes .ttl{background:var(--key);}
+  .judge .no .ttl{background:var(--vb);}
+  .judge .ttl small{display:block;font-weight:500;font-size:9pt;opacity:.93;}
+  .judge .in{padding:3px 11px;font-size:9pt;}
+  .judge .ex{font-family:"Lexend",sans-serif;font-size:10.5pt;font-weight:600;line-height:1.3;}
+  .judge .yes .ex{color:var(--key);} .judge .no .ex{color:var(--vb);}
+  .judge .memo{font-size:9.5pt;color:var(--mut);margin-top:3px;border-top:1px dotted var(--rule);padding-top:2px;}
+
+  .heart{background:var(--ink);color:#fff;border-radius:5px;padding:4px 14px;margin:2px 0;
+    display:flex;gap:13px;align-items:center;}
+  .heart .txt{flex:1;}
+  .heart .h{font-family:"Zen Maru Gothic",sans-serif;font-size:12pt;font-weight:900;margin-bottom:1px;}
+  .heart p{margin:0;font-size:9pt;line-height:1.4;}
+  .heart .xm{color:#FF9BA8;font-weight:600;}
+  @keyframes beat{0%,100%{transform:scale(1);}12%{transform:scale(1.14);}24%{transform:scale(1);}36%{transform:scale(1.09);}}
+  .beat{animation:beat 1.6s ease-in-out infinite;transform-origin:center;}
+  @media print{.beat{animation:none;}}
+
+  .warn{border:1.5px solid var(--ng);border-radius:5px;padding:4px 13px;margin:4px 0;}
+  .warn .h{font-size:10pt;font-weight:700;color:var(--ng);margin-bottom:0;}
+  .warn .row{font-size:10pt;padding:0;line-height:1.35;}
+  .warn .why{font-size:9pt;color:var(--mut);}
+  .bad{color:var(--ng);font-weight:600;} .bad s{text-decoration-thickness:1px;}
+  .good{color:var(--vb);font-weight:600;}
+
+  h3.sec{font-family:"Zen Maru Gothic",sans-serif;font-size:12pt;font-weight:700;
+    margin:0 0 4px;padding:1px 0 1px 10px;border-left:5px solid var(--key);}
+  h3.sec em{font-style:normal;font-size:9.5pt;font-weight:500;color:var(--mut);margin-left:8px;}
+  h3.sec.sec2{margin-top:14px;padding-top:10px;border-top:2px dashed var(--rule);}
+  .half{flex:0 0 auto;}
+  .half.bottom{margin-top:auto;padding-top:7px;border-top:2px dashed var(--rule);}
+
+  .faint{margin-top:4px;font-size:8.5pt;color:#A8B0B8;line-height:1.4;}
+  .faint .en{font-weight:500;}
+  .wordbank{border:1.5px dashed var(--mut);border-radius:4px;padding:4px 12px;margin:0 0 6px;
+    font-size:11.5pt;background:#FAFBFC;}
+  .wordbank b{font-size:9.5pt;color:var(--mut);margin-right:9px;}
+  .wordbank .w{display:inline-block;margin:0 12px 0 0;font-weight:600;}
+
+  ol.q{margin:0;padding-left:1.6em;}
+  ol.q > li{font-size:11.5pt;padding:2px 0;}
+  ol.q.sp > li{padding:2.5px 0;}
+  .bl{display:inline-block;border-bottom:1.4px solid var(--ink);min-width:60px;height:1.15em;vertical-align:-3px;margin:0 2px;}
+  .bl.s{min-width:42px;} .bl.l{min-width:125px;}
+  .jp-cue{color:var(--mut);font-size:10.5pt;}
+  .paren{color:var(--mut);}
+
+  .grid2{display:flex;flex-wrap:wrap;gap:3px 14px;}
+  .grid2 > div{width:calc(50% - 8px);font-size:11.5pt;padding:2px 0;}
+  .tfbox{display:inline-block;border:1.3px solid var(--ink);width:21px;height:17px;
+    vertical-align:-3px;margin-left:7px;border-radius:2px;}
+
+  .keychips{font-size:10.5pt;margin-bottom:4px;line-height:1.8;}
+  .chip{display:inline-block;padding:1px 9px;border-radius:11px;background:var(--key);color:#fff;
+    font-weight:700;margin-right:4px;font-size:10pt;}
+
+  .lines div{border-bottom:1.2px solid var(--rule);height:8.4mm;}
+  .lines.tight div{height:7.0mm;}
+  /* 和文英訳：その場限りの語を 最初から出す行 */
+  /* Daily Life：セリフの役割 */
+  .kind .role{display:inline-block;margin-left:2em;margin-top:1px;
+    color:#15803D;font-size:8.3pt;font-weight:500;line-height:1.35;}
+  .lines div.gl{display:flex;align-items:flex-end;position:relative;}
+  .lines div.gl i{align-self:stretch;min-width:30px;}
+  .lines div.gl .given{font-family:"Lexend",sans-serif;font-weight:400;font-size:9.2pt;
+    color:#4A5560;white-space:nowrap;padding:0 5px;line-height:1.1;
+    align-self:flex-end;margin-bottom:0.5mm;}
+  .lines div.gl .fill2{position:absolute;left:4px;bottom:1.5px;}
+  .showans .lines div.gl .given{opacity:.18;}
+
+  .cond{border:1.5px solid var(--key);border-radius:4px;padding:5px 13px;margin-bottom:5px;font-size:11pt;}
+  .cond .h{font-weight:700;color:var(--key);font-size:10.5pt;margin-bottom:1px;}
+  .cond ul{margin:0;padding-left:1.2em;} .cond li{padding:0;}
+
+  .checklist{margin-top:5px;font-size:10pt;color:var(--mut);display:flex;flex-wrap:wrap;gap:3px 16px;}
+  .checklist span::before{content:"□ ";font-size:11pt;color:var(--ink);}
+  .checklist span.key{color:var(--ng);font-weight:700;}
+
+  .ribbon{margin-top:6px;border:1.5px solid var(--ink);border-radius:4px;
+    padding:3px 13px;font-size:10.5pt;display:flex;align-items:center;gap:10px;}
+  .ribbon b{font-family:"Zen Maru Gothic",sans-serif;font-size:11pt;white-space:nowrap;}
+  .ribbon .s{color:var(--mut);}
+  .ribbon svg{color:var(--ng);}
+
+  .foot{border-top:1px solid var(--rule);padding-top:3px;margin-top:6px;
+    font-size:8.5pt;color:var(--mut);display:flex;justify-content:space-between;flex:none;}
+
+  .ans{font-size:12pt;line-height:1.45;}
+  .ans h4{font-family:"Zen Maru Gothic",sans-serif;font-size:13pt;font-weight:900;
+    margin:7px 0 2px;color:#fff;background:var(--key);padding:2px 13px;border-radius:4px;}
+  .ans h4:first-of-type{margin-top:3px;}
+  .ans ol{margin:0;padding-left:1.7em;} .ans li{padding:1px 0;}
+  .ans .a{font-weight:700;color:var(--vb);font-size:13.5pt;}
+  .ans .row{font-size:13.5pt;font-weight:700;letter-spacing:.04em;margin:2px 0;}
+  .ans .cm{color:var(--mut);font-size:11pt;font-weight:400;letter-spacing:0;}
+  .ans .exp{background:#F4F7FA;border-left:4px solid var(--key);padding:3px 13px;
+    font-size:10pt;color:#2A3742;margin:2px 0;line-height:1.4;}
+  .ans .exp b{color:var(--key);}
+  .teacher{background:#FFF4E5;border:1.5px solid #C1611A;border-radius:4px;
+    padding:5px 13px;font-size:10pt;margin-top:auto;line-height:1.45;}
+  .teacher .h{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:11.5pt;color:#8A4310;margin-bottom:1px;}
+
+  .ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;}
+  .ic-l{width:26px;height:26px;vertical-align:-6px;}
+  .ic-xl{width:36px;height:36px;flex:none;}
+
+  .bar-ui{max-width:210mm;margin:14px auto 0;display:flex;gap:10px;align-items:center;}
+  .bar-ui button{font-family:inherit;font-size:11pt;padding:8px 18px;border:none;border-radius:4px;
+    background:var(--ink);color:#fff;cursor:pointer;}
+  .bar-ui span{font-size:9.5pt;color:#55616D;}
+  @media print{
+    body{background:#fff;}
+    /* 用紙の余白・ヘッダー/フッターの設定に関係なく1枚に収まるよう、
+       印刷時だけ全体をわずかに縮小する */
+    .sheet{margin:0;box-shadow:none;width:auto;height:266mm;min-height:266mm;
+      padding:4mm 6mm;overflow:hidden;zoom:0.93;}
+    .bar-ui{display:none;}
+    @page{size:A4 portrait;margin:8mm;}
+  }
+</style>
+
+<style>
+  /* ===== オンライン版 ===== */
+  body{background:#EEF1F4;padding-bottom:40px;}
+  .sheet{width:100%;max-width:230mm;min-height:0;margin:14px auto;
+         padding:9mm 17mm 8mm;box-shadow:0 2px 10px rgba(0,0,0,.12);
+         page-break-after:auto;height:auto;overflow:visible;}
+  @media (max-width:560px){
+    .sheet{padding:5mm 9mm;margin:8px auto;border-radius:0;}
+    .head .tag{font-size:16pt;}
+  }
+  /* 問題行：左＝問題／右＝ひとこと解説 */
+  .row{display:flex;gap:12px;align-items:flex-start;}
+  .qmain{flex:1 1 auto;min-width:0;}
+  .qnote{flex:0 0 34%;max-width:34%;font-size:9pt;line-height:1.5;color:#245C45;
+    background:#F2F8F4;border-left:3px solid var(--vb);border-radius:4px;
+    padding:3px 9px;opacity:0;transition:opacity .18s;}
+  .qnote b{color:var(--vb);}
+  .qnote .x{color:var(--ng);font-weight:600;}
+  @media (max-width:620px){
+    .row{flex-direction:column;gap:4px;}
+    .qnote{flex:none;max-width:100%;width:100%;}
+  }
+  /* 答えの表示 */
+  .bl{position:relative;}
+  .bl .ansfill{position:absolute;left:0;right:0;bottom:1px;text-align:center;
+    color:var(--vb);font-weight:700;font-family:"Lexend",sans-serif;
+    font-size:11pt;white-space:nowrap;opacity:0;transition:opacity .18s;}
+  .lines .fill2{color:var(--vb);font-weight:700;font-family:"Lexend",sans-serif;
+    font-size:12.5pt;padding-left:4px;opacity:0;transition:opacity .18s;}
+  .tfbox{position:relative;}
+  .tfbox .ansmark{position:absolute;left:0;right:0;top:-3px;text-align:center;
+    color:var(--vb);font-weight:700;font-size:13pt;opacity:0;transition:opacity .18s;}
+  .expbox{margin-top:7px;background:#F2F8F4;border-left:5px solid var(--vb);
+    border-radius:5px;padding:6px 12px;font-size:9.5pt;line-height:1.6;
+    color:#245C45;display:none;}
+  .expbox b{color:var(--vb);}
+  .expbox .x{color:var(--ng);font-weight:600;}
+  .model{display:none;margin-top:7px;background:#F2F8F4;border:2px solid var(--vb);
+    border-radius:6px;padding:8px 12px;font-size:10.5pt;line-height:1.6;}
+  .model .h{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;color:var(--vb);
+    font-size:11pt;margin-bottom:2px;}
+  .model .ex{font-family:"Lexend",sans-serif;font-size:13pt;font-weight:700;color:var(--vb);}
+
+  .sheet.showans .bl .ansfill{opacity:1;}
+  .sheet.showans .lines .fill2{opacity:1;}
+  .sheet.showans .tfbox .ansmark{opacity:1;}
+  .sheet.showans .qnote{opacity:1;}
+  .sheet.showans .expbox{display:block;}
+  .sheet.showans .model{display:block;}
+
+  /* 各ページ右下の答えボタン */
+  .ansbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:12px;}
+  .ansbar .msg{font-size:9.5pt;color:var(--mut);}
+  .abtn{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:14pt;
+    border:none;border-radius:10px;padding:10px 26px;cursor:pointer;
+    background:var(--vb);color:#fff;box-shadow:0 3px 0 #085C3E;}
+  .abtn:active{transform:translateY(3px);box-shadow:none;}
+  .abtn.on{background:var(--ng);box-shadow:0 3px 0 #8A1B2E;}
+  .copy{background:#FFF8E8;border:2px solid #E5B65A;border-radius:7px;
+    padding:7px 13px;margin:7px 0 0;display:flex;align-items:center;gap:10px;
+    font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:11.5pt;color:#8A5A0B;}
+  .copy svg{width:24px;height:24px;flex:none;color:#FF5CA8;}
+  .copy small{display:block;font-weight:500;font-size:9.5pt;color:#7A6231;margin-top:1px;}
+  .copy .cpx{font-family:"Lexend",sans-serif;font-weight:600;font-size:12pt;
+    color:#6B4E0B;margin-top:3px;line-height:1.7;}
+  .copy .cpx.jp{font-family:"Zen Kaku Gothic New",sans-serif;font-size:11pt;}
+  .copy .min{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;
+    font-size:9pt;color:#9A7C3A;margin-left:8px;}
+  /* 一般動詞はピンクをテーマカラーにする（be動詞は青のまま） */
+  :root{--gv:#C2185B;}
+  .judge .col.no{border-color:var(--gv);}
+  .judge .no .ttl{background:var(--gv);}
+  .judge .no .ex{color:var(--gv);}
+  .judge .no .memo b{color:var(--gv);}
+  .hero .lblpen{width:13px;height:13px;vertical-align:-2px;margin-right:5px;color:#1F4E9C;}
+  .heart .hearts{display:flex;align-items:center;gap:6px;flex:none;}
+  .heart .hearts svg{width:30px;height:30px;}
+  .heart .hb{color:#6FA8FF;} .heart .hp{color:#FF6B8A;}
+  .heart .or{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:10pt;opacity:.9;}
+  .heart .cb{color:#9CC4FF;} .heart .cp{color:#FFA7BC;}
+  .copy.sum{align-items:flex-start;margin-top:10px;}
+  .copy.sum svg{margin-top:2px;}
+  ul.sumlist{margin:4px 0 0;padding-left:1.2em;font-family:"Zen Kaku Gothic New",sans-serif;
+    font-weight:500;font-size:11pt;line-height:1.8;color:#5F4A12;}
+  ul.sumlist li{padding:1px 0;}
+  ul.sumlist b{color:#8A5A0B;}
+
+  /* ブロック間を半行ずつ空ける */
+  .blk-sec + .blk-sec{margin-top:8px;padding-top:14px;}
+  /* きほんの文（書き写す3文）の鉛筆マーク */
+  .exline .pn{width:14px;height:14px;flex:none;color:#FF5CA8;align-self:center;margin-right:-5px;}
+
+  /* 解説文は1文ごとに改行＋字下げ（低学力生徒の視認性のため） */
+  .talk{text-indent:1em;}
+
+  /* ===== 設問ごと／ページ全体の答え表示 ===== */
+  .showans .bl .ansfill{opacity:1;}
+  .showans .lines .fill2{opacity:1;}
+  .showans .tfbox .ansmark{opacity:1;}
+  .showans .qnote{opacity:1;}
+  .showans .expbox{display:block;}
+  .showans .model{display:block;}
+  .showans .modelnote{display:block;}
+
+  .qsec{position:relative;}
+  .secbar{display:flex;justify-content:flex-end;margin-top:7px;}
+  .sbtn{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:10.5pt;
+    border:2px solid var(--vb);border-radius:8px;padding:4px 18px;cursor:pointer;
+    background:#fff;color:var(--vb);}
+  .sbtn:active{transform:translateY(2px);}
+  .sbtn.on{background:var(--vb);color:#fff;}
+
+  /* ===== ヒント（語群）ボタン ===== */
+  .hintwrap{margin:5px 0 0;}
+  .hbtn{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:9.5pt;
+    border:1.5px dashed #A49C90;border-radius:7px;padding:3px 14px;cursor:pointer;
+    background:#F7F5F0;color:#7A736A;}
+  .hbtn.on{background:#EDE8DE;color:#5F594F;}
+  .hintwrap .faint{display:none;margin-top:4px;}
+  .hintwrap.open .faint{display:block;}
+
+  /* ===== よくある間違いさがしクイズ ===== */
+  .quiz{border:2px solid var(--ng);border-radius:8px;padding:8px 12px 9px;margin:9px 0 0;}
+  .quiz .qzh{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:12pt;
+    color:var(--ng);}
+  .quiz .qzh .qzs{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;
+    font-size:9.5pt;color:var(--mut);margin-left:9px;}
+  .qzi{border-top:1px dotted #E6BDC4;padding:5px 0 4px;}
+  .qzi:first-of-type{border-top:none;padding-top:4px;}
+  .qzq{display:flex;align-items:center;gap:10px;}
+  .qzq .no{font-family:"Lexend",sans-serif;font-weight:600;font-size:10pt;
+    color:var(--mut);flex:none;}
+  .qzq .xm{color:var(--ng);font-weight:700;font-family:"Lexend",sans-serif;font-size:12.5pt;}
+  .qzb{margin-left:auto;flex:none;font-family:"Zen Maru Gothic",sans-serif;
+    font-weight:700;font-size:10pt;border:2px solid var(--ng);border-radius:7px;
+    padding:3px 16px;cursor:pointer;background:#fff;color:var(--ng);}
+  .qzb:active{transform:translateY(2px);}
+  .qzb.on{background:var(--ng);color:#fff;}
+  .qza{display:none;margin:4px 0 1px 52px;}
+  .qzq .qzt{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;
+    font-size:9pt;color:var(--mut);margin-left:8px;}
+  .qzq .qzt b{color:var(--ng);font-weight:700;}
+  .qzi.open .qza{display:block;}
+  .qza .good{font-family:"Lexend",sans-serif;font-weight:700;font-size:12.5pt;color:var(--vb);}
+  .qza .gjp{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;
+    font-size:9.5pt;color:#4A4A4A;margin-left:9px;}
+  .qza .qzp{display:block;color:#245C45;font-size:9.5pt;line-height:1.6;margin-top:1px;}
+  .qza .qzp b{color:var(--vb);}
+
+  /* ===== レベル4 書き方の例を解答欄に ===== */
+  .lines .fill2 .exlab{display:inline-block;background:var(--vb);color:#fff;
+    font-family:"Zen Kaku Gothic New",sans-serif;font-size:8.5pt;font-weight:700;
+    border-radius:4px;padding:0 7px;margin-right:8px;vertical-align:2px;}
+  .modelnote{display:none;font-size:9.5pt;line-height:1.6;color:var(--mut);
+    margin-top:3px;text-indent:1em;}
+
+
+  /* ①②③…のブロックを細い濃いめの灰色の枠で囲う */
+  .blk-sec{border:1px solid #8A8A8A;border-radius:8px;
+    padding:8px 11px 7px;margin:0 0 9px;}
+  .blk-sec + .blk-sec{border-top:1px solid #8A8A8A;margin-top:0;padding-top:8px;}
+  .blk-sec > h3.st:first-child{margin-top:0;}
+
+
+
+  .guide{background:#FFF3DA;border:2px dashed #C88A16;border-radius:8px;
+    padding:7px 13px;margin:0 0 9px;font-size:10.5pt;line-height:1.6;color:#7A5A10;}
+  .guide b{color:#8A5A0B;}
+  /* カタカナ表示 */
+  .toolbar{display:flex;justify-content:flex-end;margin:0 0 6px;}
+  .kbtn{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:11pt;
+    border:2px solid #C88A16;border-radius:8px;padding:5px 16px;cursor:pointer;
+    background:#FFF8E8;color:#8A5A0B;}
+  .kbtn.on{background:#C88A16;color:#fff;}
+  ruby.rb{ruby-position:over;-webkit-ruby-position:before;}
+  /* rt の display は変えない（Safari が ruby-text を解さないため）。
+     ふだんは文字サイズ0で場所を取らせず、表示時にサイズを与える。 */
+  ruby.rb rt{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;
+    font-size:0;line-height:0;visibility:hidden;color:#8A5A0B;
+    -webkit-text-fill-color:#8A5A0B;letter-spacing:0;text-align:center;}
+  .showkana ruby.rb rt{font-size:7pt;line-height:1.2;visibility:visible;}
+  /* カタカナが長い語（student→ステューデント など）でも隣とぶつからないよう、
+     カタカナ表示中だけ単語のまわりに少し余白を取る */
+  .showkana ruby.rb{margin:0 2.5px;}
+  /* カタカナを出すときは、上の行と重ならないよう行間を広げる */
+  .showkana .talk, .showkana .hint, .showkana .qnote,
+  .showkana .goal, .showkana .goal li, .showkana .flow ol,
+  .showkana .flow li, .showkana .warn .row, .showkana .copy,
+  .showkana .cond, .showkana .cond li, .showkana .checklist,
+  .showkana ol.q > li, .showkana .grid2 > div,
+  .showkana table.kind td, .showkana .exline, .showkana .exline .s,
+  .showkana .judge .ex, .showkana .judge .memo, .showkana .eqbox,
+  .showkana .hero .big, .showkana .hero .jp, .showkana .lines div,
+  .showkana .model, .showkana .model .ex, .showkana .expbox,
+  .showkana .faint, .showkana .ribbon, .showkana .heart p,
+  .showkana .keychips, .showkana .blk .w, .showkana .sec em{
+    line-height:2.1;}
+  /* ===== v19: 答え表示時は 行を伸ばす（重なり防止） ===== */
+  .showans .lines div{height:auto;min-height:8.4mm;padding-bottom:1px;}
+  .showans .lines.tight div{min-height:7.0mm;}
+  .showans .lines div.gl{align-items:flex-start;}
+  .showans .lines div.gl .fill2{position:static;padding-left:0;}
+  .showans .lines div.gl .given,
+  .showans .lines div.gl i{display:none;}
+  .showans .lines .fill2{line-height:1.35;display:inline-block;}
+
+
+  /* ===== v2: 濃い背景の上のカタカナは白く ===== */
+  .hero ruby.rb rt,
+  .heart ruby.rb rt,
+  .blocks .blk.fill ruby.rb rt,
+  .judge .ttl ruby.rb rt,
+  .chip ruby.rb rt,
+  .exlab ruby.rb rt,
+  .abtn ruby.rb rt,
+  .sbtn.on ruby.rb rt,
+  .qzb.on ruby.rb rt{
+    color:#FFFFFF; -webkit-text-fill-color:#FFFFFF;
+    text-shadow:0 0 2px rgba(0,0,0,.45);}
+  /* 色つきの枠の中（判定ボックスのタイトル）は少し濃いめの影で読みやすく */
+  .judge .ttl ruby.rb rt{text-shadow:0 0 3px rgba(0,0,0,.6);}
+
+  /* ===== v2: 表のことばの鉛筆マーク ===== */
+  table.kind td.k .pn{width:13px;height:13px;color:#C88A16;
+    vertical-align:-2px;margin-right:5px;flex:none;}
+
+  /* ===== v2: エネルギーゲージ（乾電池） ===== */
+  .gauge{position:fixed;left:7px;top:50%;transform:translateY(-50%);z-index:60;
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    pointer-events:none;user-select:none;}
+  .gauge .cap{width:9px;height:4px;background:#C2185B;border-radius:2px 2px 0 0;}
+  .gauge .body{width:19px;height:72px;border:2px solid #C2185B;border-radius:4px;
+    background:#fff;padding:2px;display:flex;flex-direction:column-reverse;
+    overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.14);}
+  .gauge .fill{width:100%;height:0%;border-radius:2px;
+    background:repeating-linear-gradient(to top,
+      #FF6B8A 0, #FF6B8A 5.4px, #E0447A 5.4px, #E0447A 6.8px);
+    transition:height .3s ease;}
+  .gauge .pct{font-family:"Lexend",sans-serif;font-weight:700;font-size:9px;
+    color:#C2185B;line-height:1;}
+  @media print{.gauge{display:none;}}
+  @media (max-width:560px){
+    .gauge{left:1px;} .gauge .body{width:14px;height:54px;}
+    .gauge .cap{width:7px;} .gauge .pct{font-size:8px;}
+  }
+
+  /* ===== v2: アナログタイマー（30分で一周／セット全体の時間） ===== */
+  .clock{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:9px;}
+  .clock .cl{width:34px;height:34px;display:block;}
+  .clock .cf{fill:#fff;stroke:var(--key);stroke-width:2.4;}
+  .clock .cp{fill:rgba(31,78,156,.22);}
+  .clock .ct{stroke:var(--key);stroke-width:1.5;opacity:.55;}
+  .clock .ch{stroke:var(--key);stroke-width:2;stroke-linecap:round;}
+  .clock .cc{fill:var(--key);}
+  .clock .cm{font-family:"Lexend",sans-serif;font-weight:700;font-size:9px;
+    color:var(--key);line-height:1;}
+  .clock.over .cf{stroke:var(--ng);}
+  .clock.over .cp{fill:rgba(181,39,63,.22);}
+  .clock.over .ct{stroke:var(--ng);}
+  .clock.over .ch{stroke:var(--ng);}
+  .clock.over .cc{fill:var(--ng);}
+  .clock.over .cm{color:var(--ng);}
+  @media (max-width:560px){ .clock .cl{width:26px;height:26px;} .clock .cm{font-size:8px;} }
+
+
+  /* ===== v3: 小さなカタカナボタン（ブロックごと） ===== */
+  .kbtn{font-size:9pt !important;padding:3px 11px !important;border-width:1.5px !important;}
+  .ksm{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:8.5pt;
+    border:1.5px solid #D8C49A;border-radius:6px;padding:1px 8px;cursor:pointer;
+    background:#FFFBF2;color:#A8884A;margin-left:auto;flex:none;line-height:1.5;}
+  .ksm:hover{border-color:#C88A16;color:#8A5A0B;}
+  .ksm.on{background:#C88A16;border-color:#C88A16;color:#fff;}
+  h3.sec{display:flex;align-items:center;flex-wrap:wrap;gap:0 4px;}
+  h3.sec em{flex:0 1 auto;}
+  h3.sec .ksm{order:9;}
+  h3.st .ksm{margin-left:auto;}
+  @media print{.ksm{display:none;}}
+
+  /* ===== v3: 時計（本体は青／扇形だけ明るいオレンジ／20分で赤） ===== */
+  .clock .cf{stroke:var(--key);}
+  .clock .cp{fill:#FFA726;fill-opacity:.78;}
+  .clock .ct{stroke:var(--key);}
+  .clock .ch{stroke:var(--key);}
+  .clock .cc{fill:var(--key);}
+  .clock .cm{color:var(--key);}
+  .clock.over .cf{stroke:var(--ng);}
+  .clock.over .cp{fill:#E8485F;fill-opacity:.70;}
+  .clock.over .ct{stroke:var(--ng);}
+  .clock.over .ch{stroke:var(--ng);}
+  .clock.over .cc{fill:var(--ng);}
+  .clock.over .cm{color:var(--ng);}
+
+  /* ===== v3: 問題番号を押してチェック ===== */
+  .qn{display:inline-flex;align-items:center;justify-content:center;flex:none;
+    width:22px;height:22px;padding:0;border-radius:50%;
+    border:2px solid #9FC2E8;background:#F2F8FF;color:#4A7FB5;
+    font-family:"Lexend",sans-serif;font-weight:700;font-size:10pt;line-height:1;
+    cursor:pointer;margin-right:6px;vertical-align:-5px;transition:.12s;}
+  .qn:hover{border-color:#5E9BE0;background:#E3F0FF;}
+  .qn{position:relative;}
+  /* v13: チェックした番号は赤くなり、大きな赤い✓が重なる */
+  .qn.on{background:#FFF1F3;border-color:var(--ng);color:var(--ng);}
+  .qn.on::after{
+    content:"\2713";
+    position:absolute;left:62%;top:38%;
+    transform:translate(-50%,-50%);
+    font-size:27pt;line-height:1;color:var(--ng);font-weight:400;
+    pointer-events:none;
+  }
+  .qn.qnst{cursor:default;}
+  .qn.qnst:hover{border-color:#9FC2E8;background:#F2F8FF;}
+  ol.q.numq{list-style:none;padding-left:2.25em;}
+  ol.q.numq > li{position:relative;}
+  ol.q.numq > li > .qn{position:absolute;left:-2.25em;top:1px;margin-right:0;
+    vertical-align:baseline;}
+  .cknote{font-size:9pt;color:#7E93A8;margin-right:auto;
+    display:inline-flex;align-items:center;gap:5px;}
+  .cknote i{display:inline-block;width:15px;height:15px;border:2px solid #9FC2E8;
+    border-radius:50%;background:#F2F8FF;}
+  .toolbar{align-items:center;gap:8px;}
+  @media print{.cknote{display:none;}
+    .qn{border-color:#BBB;background:#fff;color:#333;}
+    .qn.on{background:#fff;border-color:#333;color:#333;}
+    .qn.on::after{color:#333;}}
+
+  /* ===== v3: 解き直しボタン ===== */
+  .retrybar{display:flex;align-items:center;justify-content:flex-end;gap:10px;
+    flex-wrap:wrap;margin:14px 0 0;padding-top:12px;border-top:2px dashed var(--rule);}
+  .retrybar .msg{font-size:10pt;color:var(--mut);margin-right:auto;}
+  .retrybar .rcount{font-family:"Lexend",sans-serif;font-weight:700;font-size:11pt;
+    color:var(--ng);}
+  .rbtn{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:13pt;
+    border:none;border-radius:10px;padding:10px 24px;cursor:pointer;
+    background:var(--ng);color:#fff;box-shadow:0 3px 0 #8A1B2E;}
+  .rbtn:active{transform:translateY(3px);box-shadow:none;}
+  .rbtn[disabled]{background:#C9C2B6;box-shadow:0 3px 0 #ADA69A;cursor:default;}
+  .rmsg{font-size:10pt;color:var(--ng);flex-basis:100%;text-align:right;}
+  @media print{.retrybar{display:none;}}
+
+
+  /* ===== v5: 英語を押すと読み上げ ===== */
+  .sp{cursor:pointer;border-radius:3px;transition:background .12s;}
+  .sp:hover{background:#E6F0FF;box-shadow:0 0 0 2px #E6F0FF;}
+  .sp.playing{background:#FFE9A8 !important;box-shadow:0 0 0 2px #FFE9A8;}
+  .hero .sp:hover, .heart .sp:hover, .judge .ttl .sp:hover,
+  .blocks .blk.fill .sp:hover{background:rgba(255,255,255,.26);
+    box-shadow:0 0 0 2px rgba(255,255,255,.26);}
+  .hero .sp.playing, .heart .sp.playing, .judge .ttl .sp.playing,
+  .blocks .blk.fill .sp.playing{background:rgba(255,220,120,.45) !important;
+    box-shadow:0 0 0 2px rgba(255,220,120,.45);}
+  .spnote{font-size:9pt;color:#5A7FA8;display:inline-flex;align-items:center;gap:4px;}
+  .spnote svg{width:13px;height:13px;color:#5A7FA8;}
+  .spbtn{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:8.5pt;
+    border:1.5px solid #AEC4DE;border-radius:6px;padding:1px 9px;cursor:pointer;
+    background:#F4F8FD;color:#4A7FB5;line-height:1.5;flex:none;}
+  .spbtn:hover{border-color:#5E9BE0;}
+  .spbtn.on{background:var(--key);border-color:var(--key);color:#fff;}
+  @media print{.spnote,.spbtn{display:none;} .sp{cursor:auto;}}
+
+
+  /* ===== v6: 2列の問題は縦順（左に1〜、右に続き） ===== */
+  .grid2.vcol{display:block;column-count:2;column-gap:20px;}
+  .grid2.vcol > div{width:auto;display:block;
+    break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;}
+  /* ===== v6: 選択肢つきの長い問題は1問1行 ===== */
+  .grid2.one{display:block;}
+  .grid2.one > div{width:auto;display:block;padding:3px 0;}
+
+
+  /* ===== v11: シンプルに（基本ブロックだけ表示） ===== */
+  .mbtn{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:12.5pt;
+    border:2.5px solid #4F8C1F;border-radius:999px;padding:5px 24px 6px;cursor:pointer;
+    background:#EDF8DD;color:#3C7A14;margin-right:auto;display:inline-flex;
+    align-items:center;gap:8px;line-height:1.5;box-shadow:0 2.5px 0 rgba(79,140,31,.35);}
+  .mbtn:active{transform:translateY(2px);box-shadow:0 0 0 rgba(0,0,0,0);}
+  .mbtn.on{background:#7CB342;border-color:#4F8C1F;color:#fff;}
+  .mbtn .cv{font-family:"Lexend",sans-serif;font-size:9.5pt;transition:transform .15s;}
+  .mbtn.on .cv{transform:rotate(180deg);}
+  .blk-sec.more{display:block;}
+  .simple .blk-sec.more{display:none;}
+  .morehint{display:none;align-items:center;gap:8px;margin:0 0 9px;
+    border:1.5px dashed #A9CE7E;border-radius:8px;padding:5px 12px;
+    background:#F5FBEC;color:var(--mut);font-size:9.5pt;}
+  .morehint b{color:#3C7A14;}
+  .simple .morehint{display:flex;}
+
+
+
+
+
+  /* ===== v29: 基本 / シンプル / 超シンプル ===== */
+  .modes{display:inline-flex;align-items:center;gap:6px;margin-right:auto;}
+  .modes .mbtn{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:9.5pt;
+    border-radius:999px;padding:2px 14px 3px;cursor:pointer;line-height:1.5;
+    display:inline-flex;align-items:center;text-decoration:none;flex:none;
+    border:2px solid #9BC96B;background:#F4FBEC;color:#4F8C1F;}
+  .modes .mbtn.m-sim{border-color:#9AB6E0;background:#F4F8FD;color:#2E68C4;}
+  .modes .mbtn.m-ss{border-color:#FF5CA8;background:#FFF0F7;color:#C2185B;}
+  .modes .mbtn:hover{filter:brightness(.97);}
+  .modes .mbtn:active{transform:translateY(1px);}
+  .modes .mbtn.on{background:#4F8C1F;border-color:#4F8C1F;color:#fff;}
+  .modes .mbtn.m-sim.on{background:#2E68C4;border-color:#2E68C4;color:#fff;}
+  .modes .mbtn.m-ss.on{background:#C2185B;border-color:#C2185B;color:#fff;}
+  @media print{.modes{display:none;}}
+  /* ===== v27: クイズの別解 ===== */
+  .qza .alt{display:block;font-family:"Lexend",sans-serif;font-weight:600;
+    font-size:11pt;color:#1F8A70;margin-top:2px;}
+  .qza .alt .lb{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;
+    font-size:8pt;color:#fff;background:#1F8A70;border-radius:4px;
+    padding:0 6px 1px;margin-right:6px;vertical-align:1px;}
+  .qza .alt .ajp{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;
+    font-size:9.5pt;color:#245C45;margin-left:7px;}
+  /* ===== v26: s を目立たせる ===== */
+  .sx{color:#7A2FD0;font-weight:900;}
+  /* ===== v25: クイズは ふつう5問 / シンプル3問 ===== */
+  .qzi.qz-off{display:none;}
+  @media print{ .qzi.qz-off{display:none;} }
+  /* ===== v24: シンプル版はクイズ4問まで ===== */
+  .simple .qzi.qz-more{display:none;}
+  @media print{ .qzi.qz-more{display:block;} }
+
+  @media print{ .mbtn,.morehint{display:none;} .blk-sec.more{display:block;} }
+
+  /* ===== v12: シンプル時は問題も約2割へらす ===== */
+  .opt{}
+  .simple .opt{display:none !important;}
+  .qhint{display:none;align-items:center;gap:8px;margin:0 0 9px;
+    border:1.5px dashed #A9CE7E;border-radius:8px;padding:5px 12px;
+    background:#F5FBEC;color:var(--mut);font-size:9.5pt;}
+  .qhint b{color:#3C7A14;}
+  .simple .qhint{display:flex;}
+  @media print{ .qhint{display:none;} .simple .opt{display:revert !important;} }
+
+  /* ===== v15: 正解の訂正部分に色 ===== */
+  .qza .good .fx{text-decoration:underline;text-decoration-color:#D98400;
+    text-decoration-thickness:2.3px;text-underline-offset:3.5px;}
+  .qza .good .dl{display:inline-block;width:11px;position:relative;}
+  .qza .good .dl::after{content:"▲";position:absolute;left:0;bottom:-8.5pt;
+    font-size:9pt;color:var(--ng);line-height:1;}
+  .qza .good{padding-bottom:7pt;display:inline-block;}
+  @media print{
+    .qza .good .fx{text-decoration-color:#444;}
+    .qza .good .dl::after{color:#666;}
+  }
+
+
+
+  /* ===== v17: ○トップ（答えバーの右） ===== */
+  .ansbar .tophome{display:inline-flex;align-items:center;justify-content:center;
+    width:36px;height:36px;border-radius:50%;flex:none;
+    border:2px solid #9BC96B;background:transparent;color:#4F8C1F;
+    font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:7.5pt;
+    letter-spacing:.2px;text-decoration:none;line-height:1;}
+  .ansbar .tophome:active{transform:translateY(2px);}
+  @media print{.ansbar .tophome{display:none;}}
+
+
+  /* ===== v21: 文法ミニ知識（気になる人だけ） ===== */
+  .mini{margin-top:5px;}
+  .minibtn{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:9pt;
+    background:#FFF8E8;border:1.5px dashed #D9A441;color:#8A5F10;
+    border-radius:999px;padding:2px 13px 3px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;line-height:1.5;}
+  .minibtn:active{transform:translateY(1px);}
+  .minibtn .pm{font-family:"Lexend",sans-serif;font-size:10pt;line-height:1;}
+  .minibody{display:none;margin-top:4px;background:#FFFCF4;
+    border-left:4px solid #D9A441;border-radius:0 6px 6px 0;
+    padding:4px 13px 5px;font-size:10pt;line-height:1.8;color:#5C4A24;}
+  .mini.open .minibody{display:block;}
+  .expbox.nohead{background:none;border-left:none;padding:0;margin-top:5px;}
+  @media print{ .mini{display:none;} .expbox.nohead{display:none;} }
+
+  @media print{ .ansbar,.toolbar{display:none;} .sheet{box-shadow:none;margin:0;} }
+</style>
+<style id="sp-fit">/* スマホ幅の表示調整（画面のみ） */
+@media screen and (max-width:640px){
+ .toolbar{flex-wrap:wrap;justify-content:flex-start;gap:6px}
+ .toolbar .modes{flex-wrap:wrap}
+ .toolbar>span,.toolbar button,.toolbar .mbtn{white-space:nowrap}
+}
+</style>
+<style id="modes4">.modes .mbtn.m-mid{border-color:#CBB0EE;background:#F6F0FF;color:#6A23B8;text-decoration:none;}
+@media screen{.toolbar{justify-content:flex-start!important;}.toolbar .modes{margin-left:0!important;margin-right:auto!important;order:-1;}}
+@media screen and (max-width:480px){.toolbar .modes{gap:4px;flex-wrap:nowrap}.toolbar .modes .mbtn{padding-left:7px;padding-right:7px;font-size:12px}}</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.8-9.3-9C1.2 8.4 3.1 4.8 6.6 4.4c2-.2 3.7.8 4.6 2.3l.8 1.3.8-1.3c.9-1.5 2.6-2.5 4.6-2.3 3.5.4 5.4 4 3.9 7.6-1.8 4.2-9.3 9-9.3 9z" fill="currentColor"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3.3" fill="currentColor"/><path d="M12 11c-3.6 0-6.2 2.4-6.2 5.6V21h12.4v-4.4C18.2 13.4 15.6 11 12 11z" fill="currentColor"/></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><circle cx="15" cy="4.4" r="2.4" fill="currentColor"/><path d="M13.7 8.1 9.6 10c-.7.3-1.1 1-1.1 1.8v3.4h2.4v-2.6l2-.9-1 4.1 3.4 3.5.6 3.1h2.4l-.8-4.2-2.7-2.8 1.1-4.4 1.7 2.3 3.1.6.4-2.3-2.3-.5-2.2-2.9c-.6-.8-1.7-1.1-2.6-.7z" fill="currentColor"/><path d="M8.2 17.6 4 19.1l.8 2.2 4.2-1.5z" fill="currentColor"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 4.5h6v2H9z" fill="currentColor"/><path d="M7 11h10M7 14.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="19" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 7.5V6a1.7 1.7 0 0 1 1.7-1.7h2.6A1.7 1.7 0 0 1 15 6v1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 13h19" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 24 24"><path d="M12 2.5c.9 1.2 1.4 2 1.4 2.6a1.4 1.4 0 1 1-2.8 0c0-.6.5-1.4 1.4-2.6z" fill="currentColor"/><rect x="4" y="12" width="16" height="8" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12M4 15.5c1.6 0 1.6 1.6 3.2 1.6s1.6-1.6 3.2-1.6 1.6 1.6 3.2 1.6 1.6-1.6 3.2-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.3" fill="currentColor"/><circle cx="15" cy="10" r="1.3" fill="currentColor"/><path d="M8 14.5c1 1.4 2.3 2.1 4 2.1s3-.7 4-2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.2l3.09 6.26 6.91 1-5 4.87 1.18 6.87L12 17.97l-6.18 3.25L7 14.35l-5-4.87 6.91-1z" fill="currentColor"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M16.6 3.4a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L9.2 19.8l-4.9 1.3 1.3-4.9z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5.3l3.4 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.4L12 5.5v13L7.4 14.5H4z" fill="currentColor"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6M18 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+
+<div class="gauge">
+  <div class="cap"></div>
+  <div class="body"><div class="fill" id="gfill"></div></div>
+  <div class="pct" id="gpct">0%</div>
+  <div class="clock" id="clock">
+    <svg class="cl" viewBox="0 0 40 40">
+      <circle class="cf" cx="20" cy="20" r="17"/>
+      <path class="cp" id="cpie" d=""/>
+      <g class="ct">
+        <line x1="20" y1="4.4" x2="20" y2="7.4"/>
+        <line x1="35.6" y1="20" x2="32.6" y2="20"/>
+        <line x1="20" y1="35.6" x2="20" y2="32.6"/>
+        <line x1="4.4" y1="20" x2="7.4" y2="20"/>
+      </g>
+      <line class="ch" id="chand" x1="20" y1="20" x2="20" y2="6.5"/>
+      <circle class="cc" cx="20" cy="20" r="2.1"/>
+    </svg>
+    <div class="cm" id="cmin">0分</div>
+  </div>
+</div>
+
+<section class="sheet">
+  <div class="toolbar"><span class="modes"><button class="mbtn m-base on" data-m="base" onclick="setMode(this,'base')">くわしく</button><button class="mbtn m-sim" data-m="simple" onclick="setMode(this,'simple')">ふつう</button><a class="mbtn m-mid" href="u3-1-mid.html">シンプル</a><a class="mbtn m-ss" href="u3-1-ss.html">超シンプル</a></span><span class="spnote"><svg><use href="#i-sound"/></svg>英語を押すと読み上げ</span><button class="spbtn" onclick="toggleSlow(this)">ふつうの速さ</button><button class="kbtn" onclick="toggleKana(this)">ぜんぶカタカナ</button></div>
+  <div class="head">
+    <div class="tag">Unit 3 − 1 <small>Here We Go!</small></div>
+    <div class="sub"><b>① 文法わかるページ</b><br>教科書 p.48〜49</div>
+  </div>
+
+  <div class="hero">
+    <div class="star"><svg><use href="#i-star"/></svg></div>
+    <div class="mid">
+      <div class="lbl"><svg class="lblpen"><use href="#i-pen"/></svg>今回のテーマ！</div>
+      <div class="big">What do you like?</div>
+      <div class="jp">あなたは なにが 好きですか</div>
+    </div>
+  </div>
+
+  <div class="blk-sec">
+    <h3 class="st"><span class="stepnum">1</span>きほんの文<button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h3>
+    <p class="talk">「<b>なにが 好きですか</b>」のように、「はい／いいえ」ではなく<b>中身をたずねる</b>文です。</p>
+    <p class="talk">2-2 の <span class="en">Do you ～?</span> の前に <span class="en">What</span> を置くだけで作れます。</p>
+    <div class="gmap solo"><span class="j"><b>なにが</b> 好きですか</span><span class="ar">→</span><span class="e en">What do you like?</span></div>
+    <div class="gnote"><b>What</b> が「なに」。そのうしろは <span class="en">do you like</span> と、2-2 のままです。</div>
+    <div class="exbox">
+      <div class="exline"><svg class="pn"><use href="#i-pen"/></svg><span class="s en">What do you like?</span><span class="t">あなたは なにが 好きですか。</span></div>
+      <div class="exline"><svg class="pn"><use href="#i-pen"/></svg><span class="s en">I like music.</span><span class="t">わたしは 音楽が 好きです。</span></div>
+      <div class="exline"><svg class="pn"><use href="#i-pen"/></svg><span class="s en">What sport do you like?</span><span class="t">あなたは どんなスポーツが 好きですか。</span></div>
+    </div>
+    <p class="talk">答えは <span class="en">Yes</span> でも <span class="en">No</span> でもありません。<br>　<b>中身をそのまま答える</b>のがちがいです。</p>
+    <div class="copy">
+      <svg><use href="#i-pen"/></svg>
+      <div>きほんの文を3回音読して、さらに3回ずつ書き写そう</div>
+    </div>
+  </div>
+
+  <div class="blk-sec">
+    <h3 class="st"><span class="stepnum">2</span>つくり方は <span class="en">Do you ～?</span> の前に <span class="en">What</span> を足すだけ<button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h3>
+    <p class="talk">もとになるのは 2-2 で習った形です。<br>　その<b>前に <span class="en">What</span> をつける</b>だけ。<br>　うしろはそのままです。</p>
+    <div class="eqbox">
+      <span class="eq">Do you like music?</span>（音楽が好きですか）<br>
+      → <span class="eq">What do you like?</span>（なにが好きですか）　<b>たずねたいところを <span class="en">What</span> に変えて、前に出す</b>
+    </div>
+    <div class="blocks">
+      <div class="blk fill" style="background:#D98400;"><div class="w en">What</div><div class="r">なにを</div></div>
+      <div class="plus">＋</div>
+      <div class="blk fill" style="background:#7A4FBF;"><div class="w en">do</div><div class="r">たずねるしるし</div></div>
+      <div class="plus">＋</div>
+      <div class="blk fill" style="background:var(--gv);"><div class="w en">you</div><div class="r">だれが</div></div>
+      <div class="plus">＋</div>
+      <div class="blk fill" style="background:var(--gv);"><div class="w en">like</div><div class="r">どうする</div></div>
+    </div>
+    <p class="talk"><b><span class="en">What</span> のうしろは <span class="en">do you ～?</span> のまま</b>。<br>　<span class="en">What you do like?</span> のように順番を変えてはいけません。</p>
+    <p class="talk">そして<b>「なにを」の部分はもう言いません</b>。<br>　<span class="en">What do you like music?</span> とすると、たずねたいことが二重になっておかしくなります。</p>
+  </div>
+
+  <div class="blk-sec">
+    <h3 class="st"><span class="stepnum">3</span>テストによく出ることば<button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h3>
+    <p class="talk"><span class="en">What</span> は<b>いちばん前</b>。<br>　そのうしろは <span class="en">do you</span> の順です。</p>
+    <table class="kind kw">
+      <thead><tr><th>ことば</th><th>意味</th><th>れい</th></tr></thead>
+      <tbody>
+        <tr><td class="k"><svg class="pn"><use href="#i-pen"/></svg><span class="en">What</span></td><td class="k">なに</td><td class="e"><u>What</u> do you like?</td></tr>
+        <tr><td class="k"><svg class="pn"><use href="#i-pen"/></svg><span class="en">What do you</span></td><td class="k">あなたは なにを ～ しますか</td><td class="e"><u>What do you</u> study?</td></tr>
+        <tr><td class="k"><svg class="pn"><use href="#i-pen"/></svg><span class="en">What sport</span></td><td class="k">どのスポーツ</td><td class="e"><u>What sport</u> do you like?</td></tr>
+      </tbody>
+    </table>
+    <div class="copy">
+      <svg><use href="#i-pen"/></svg>
+      <div><span class="en">What</span> ・ <span class="en">What do you</span> を3回ずつ書き写そう！</div>
+    </div>
+  </div><div class="blk-sec">
+    <h3 class="st"><span class="stepnum">4</span>かなり大事｜答えに <span class="en">Yes / No</span> は使わない<button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h3>
+    <p class="talk">ここが今回のヤマです。<br>　<span class="en">What</span> は「なに？」と中身を聞いているので、<b>はい／いいえでは答えられません</b>。</p>
+    <div class="judge">
+      <div class="col yes">
+        <div class="ttl"><svg class="ic-l"><use href="#i-smile"/></svg>
+          <span>◯ 中身で答える<small>What で聞かれたとき</small></span></div>
+        <div class="in"><div class="ex">What do you like?<br>— I like music.</div></div>
+      </div>
+      <div class="col no">
+        <div class="ttl"><svg class="ic-l"><use href="#i-person"/></svg>
+          <span>✕ はい／いいえ<small>What には合わない</small></span></div>
+        <div class="in"><div class="ex">What do you like?<br>— Yes, I do.</div></div>
+      </div>
+    </div>
+    <div class="heart">
+      <div class="hearts">
+        <svg class="hb beat"><use href="#i-heart"/></svg>
+        <span class="or">か</span>
+        <svg class="hp beat"><use href="#i-heart"/></svg>
+      </div>
+      <div class="txt">
+        <div class="h">合言葉：<span class="en">What</span> で聞かれたら 中身で答える</div>
+        <p><b class="cb"><span class="en">Do you ～?</span> → <span class="en">Yes / No</span></b>　<b class="cp"><span class="en">What do you ～?</span> → 中身</b>　
+        先頭を見れば、答え方が決まります。<br>
+        <span class="xm">✕ What do you like? — Yes, I do ✕</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="blk-sec more">
+    <h3 class="st"><span class="stepnum">5</span><span class="en">What</span> のうしろにことばを足せる<button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h3>
+    <p class="talk"><span class="en">What</span> だけだと「なに？」とばんやりしています。<br>　うしろにことばを足すと、<b>聞きたい種類をしぼれます</b>。</p>
+    <table class="kind">
+      <thead><tr><th>聞きたいこと</th><th>れい文</th><th>意味</th></tr></thead>
+      <tbody>
+        <tr><td class="k">スポーツ</td><td class="e">What <u>sport</u> do you like?</td><td class="j">どんなスポーツが好きですか。</td></tr>
+        <tr><td class="k">教科</td><td class="e">What <u>subject</u> do you like?</td><td class="j">どんな教科が好きですか。</td></tr>
+        <tr><td class="k">色</td><td class="e">What <u>color</u> do you like?</td><td class="j">どんな色が好きですか。</td></tr>
+        <tr><td class="k">食べ物</td><td class="e">What <u>food</u> do you like?</td><td class="j">どんな食べ物が好きですか。</td></tr>
+      </tbody>
+    </table>
+    <p class="talk">足すことばは <b><span class="en">What</span> のすぐうしろ</b>。<br>　<span class="en">What do you sport like?</span> とはしません。</p>
+  </div>
+
+  <div class="blk-sec more">
+    <h3 class="st"><span class="stepnum">6</span><span class="en">do</span> のうしろの動詞は形を変えない<button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h3>
+    <p class="talk">2-2 と同じルールです。<br>　<b><span class="en">do</span> のうしろは 原形（もとの形）</b>のまま。</p>
+    <div class="eqbox" style="border-left-color:var(--ng);background:rgba(181,39,63,.06);">
+      ○ <span class="eq" style="color:var(--vb);">What do you study?</span>　／　<span class="xm">✕ What do you studies ✕</span><br>
+      <span class="en">do</span> も <span class="en">can</span> も、ついた動詞は<b>すっぴん</b>になります。
+    </div>
+  </div>
+
+<!-- v8: 必須のことば -->
+  
+
+  <div class="morehint"><svg style="width:15px;height:15px;flex:none;color:#1F4E9C"><use href="#i-pen"/></svg><div>かくれている説明を読みたいときは、上の <b>「くわしく」</b> を押そう。</div></div>
+  <div class="quiz">
+    <div class="qzh">✕ よくある間違いさがしクイズ！<span class="qzs">どこがまちがい？　ノートに直してから答えを押そう</span></div>
+    <div class="qzi">
+      <div class="qzq"><span class="no">1.</span><span class="xm">✕ What you do like? ✕</span><button class="qzb" onclick="toggleQz(this)">答え</button></div>
+      <div class="qza"><span class="good en">○ What <span class="fx">do</span> you <span class="dl"></span>like?</span><span class="gjp">あなたは なにが 好きですか。</span><span class="qzp"><b>ポイント</b>　<span class="en">What</span> のうしろは <b><span class="en">do you</span></b> の順。順番を入れかえません。</span></div>
+    </div>
+    <div class="qzi">
+      <div class="qzq"><span class="no">2.</span><span class="xm">✕ What do you like music? ✕</span><button class="qzb" onclick="toggleQz(this)">答え</button></div>
+      <div class="qza"><span class="good en">○ What do you like<span class="dl"></span>?</span><span class="gjp">あなたは なにが 好きですか。</span><span class="alt"><span class="lb">べつの言い方</span>What music do you like?<span class="ajp">あなたは なんの音楽が 好きですか。</span></span><span class="qzp"><b>ポイント</b>　「なにを」は <span class="en">What</span> で聞いているので、<span class="en">like</span> のうしろに <span class="en">music</span> は置けません。<span class="en">music</span> を言いたいときは <b><span class="en">What</span> のすぐうしろ</b>に置きます。</span></div>
+    </div>
+    <div class="qzi">
+      <div class="qzq"><span class="no">3.</span><span class="xm">✕ What do you like? — Yes, I do. ✕</span><button class="qzb" onclick="toggleQz(this)">答え</button></div>
+      <div class="qza"><span class="good en">○ <span class="fx">I</span> like <span class="fx">music</span>.</span><span class="gjp">わたしは 音楽が 好きです。</span><span class="qzp"><b>ポイント</b>　<span class="en">What</span> で聞かれたら <b>中身で答える</b>。<span class="en">Yes / No</span> は使いません。</span></div>
+    </div>
+    <div class="qzi qz-more">
+      <div class="qzq"><span class="no">4.</span><span class="xm">✕ What do you studies? ✕</span><button class="qzb" onclick="toggleQz(this)">答え</button></div>
+      <div class="qza"><span class="good en">○ What do you <span class="fx">study</span>?</span><span class="gjp">あなたは なにを 勉強しますか。</span><span class="qzp"><b>ポイント</b>　<span class="en">do</span> のうしろは <b>原形（もとの形）</b>。<span class="en sx">s</span> はつけません。</span></div>
+    </div>
+    <div class="qzi qz-more">
+      <div class="qzq"><span class="no">5.</span><span class="xm">✕ What do you sport like? ✕</span><button class="qzb" onclick="toggleQz(this)">答え</button></div>
+      <div class="qza"><span class="good en">○ What <span class="fx">sport</span> do you <span class="dl"></span>like?</span><span class="gjp">あなたは なんの スポーツが 好きですか。</span><span class="qzp"><b>ポイント</b>　足すことばは <b><span class="en">What</span> のすぐうしろ</b>。</span></div>
+    </div>
+    <div class="qzi qz-off">
+      <div class="qzq"><span class="no">6.</span><span class="xm">✕ what do you like? ✕</span><button class="qzb" onclick="toggleQz(this)">答え</button></div>
+      <div class="qza"><span class="good en">○ <span class="fx">What</span> do you like?</span><span class="gjp">あなたは なにが 好きですか。</span><span class="qzp"><b>ポイント</b>　文のはじめは<b>大文字</b>。<span class="en">What</span> の <span class="en">W</span> を大文字にします。</span></div>
+    </div>
+  </div>
+
+  <div class="copy sum">
+    <svg><use href="#i-pen"/></svg>
+    <div>今回のまとめ　ノートに写す<span class="min">目安 2分</span>
+      <ul class="sumlist">
+        <li>「なにを～しますか」は <b><span class="en">What do you ～?</span></b>　<span class="en">What</span> は<b>いちばん前</b>。</li>
+        <li><b><span class="en">What</span> のうしろは <span class="en">do you ～?</span> のまま。</b>順番を変えない。</li>
+        <li><b>答えに <span class="en">Yes / No</span> は使わない。</b>中身をそのまま答える。</li>
+        <li>種類をしぼるときは <b><span class="en">What sport ～ / What subject ～</span></b> のように <span class="en">What</span> のすぐうしろに足す。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cheer">読み終わったら、②文法たしかめページへ！</div>
+
+  <div class="foot"><span>Here We Go! 1 ／ Unit 3-1　What do you ～?</span><span>1 / 4　文法わかる</span></div>
+</section>
+
+<section class="sheet">
+  <div class="toolbar"><span class="modes"><button class="mbtn m-base on" data-m="base" onclick="setMode(this,'base')">くわしく</button><button class="mbtn m-sim" data-m="simple" onclick="setMode(this,'simple')">ふつう</button><a class="mbtn m-mid" href="u3-1-mid.html">シンプル</a><a class="mbtn m-ss" href="u3-1-ss.html">超シンプル</a></span><span class="cknote"><i></i>まちがえた問題は 番号を押す</span><span class="spnote"><svg><use href="#i-sound"/></svg>英語を押すと読み上げ</span><button class="spbtn" onclick="toggleSlow(this)">ふつうの速さ</button><button class="kbtn" onclick="toggleKana(this)">ぜんぶカタカナ</button></div>
+  <div class="head">
+    <div class="tag">Unit 3 − 1 <small>基本事項チェック</small></div>
+    <div class="sub"><b>② 文法たしかめページ</b><br></div>
+  </div>
+
+    <div class="qhint"><svg style="width:15px;height:15px;flex:none;color:#1F4E9C"><use href="#i-pen"/></svg><div>かくれている問題もやりたいときは、上の <b>「くわしく」</b> を押そう。</div></div>
+  <div class="qsec">
+  <h3 class="sec">A　説明の（　）をうめよう<em>語群から選びます（同じ語を2回使ってもよい）</em><button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h3>
+  <ol class="q numq">
+    <li><button class="qn" onclick="toggleQn(this)">1</button>「あなたはなにを～しますか」は（<span class="bl s"><span class="ansfill">What</span></span>）を文の（<span class="bl s"><span class="ansfill">前</span></span>）に置く。</li>
+    <li><button class="qn" onclick="toggleQn(this)">2</button><span class="en">What</span> のうしろは（<span class="bl"><span class="ansfill">do you</span></span>）の順。順番は変えない。</li>
+    <li><button class="qn" onclick="toggleQn(this)">3</button><span class="en">What</span> で聞かれたら、答えに（<span class="bl"><span class="ansfill">Yes / No</span></span>）は使わず、（<span class="bl s"><span class="ansfill">中身</span></span>）をそのまま答える。</li>
+    <li><button class="qn" onclick="toggleQn(this)">4</button>種類をしぼるときは <span class="en">What</span> の（<span class="bl"><span class="ansfill">すぐうしろ</span></span>）にことばを足す。</li>
+    <li class="opt"><button class="qn" onclick="toggleQn(this)">5</button><span class="en">do</span> のうしろの動詞は（<span class="bl"><span class="ansfill">原形</span></span>）にする。</li>
+  </ol>
+  <div class="hintwrap"><button class="hbtn" onclick="toggleHint(this)">どうしてもわからない時のヒント</button>
+    <div class="faint">語群：<span class="en">What</span> ／ <span class="en">do you</span> ／ <span class="en">Yes / No</span> ／ 中身 ／ 前 ／ すぐうしろ ／ 原形</div></div>
+  <div class="expbox nohead"><div class="mini"><button class="minibtn" onclick="toggleMini(this)">💡 文法ミニ知識<span class="pm">＋</span></button><div class="minibody"><span class="en">What</span> は「知りたいところ」を表すことば。だから<b>いちばん前に立って</b>、「ここが知りたい！」と示します。<br>知りたい中身を聞いているので、<span class="en">Yes / No</span> では答えになりません。</div></div></div>
+    <div class="secbar"><button class="sbtn" onclick="toggleSec(this)">答えを見る</button></div>
+  </div>
+
+  <div class="qsec">
+  <h3 class="sec sec2" style="border-left-color:#D98400;">B　<span class="en">What</span>？ それとも <span class="en">Do</span>？<em>（　）に <span class="en">What</span> か <span class="en">Do</span> を書こう</em><button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h3>
+  <div class="hint">ここが<b>かなり大事</b>。日本語に「<b>なに</b>」があれば <span class="en">What</span>、なければ <span class="en">Do</span>。</div>
+  <div class="grid2 vcol">
+    <div><button class="qn" onclick="toggleQn(this)">1</button><span class="en">（<span class="bl s"><span class="ansfill">What</span></span>）do you like?</span>（なにが好きですか）</div>
+    <div><button class="qn" onclick="toggleQn(this)">2</button><span class="en">（<span class="bl s"><span class="ansfill">Do</span></span>）you like soccer?</span>（サッカーが好きですか）</div>
+    <div><button class="qn" onclick="toggleQn(this)">3</button><span class="en">（<span class="bl s"><span class="ansfill">What</span></span>）do you study?</span>（なにを勉強しますか）</div>
+    <div><button class="qn" onclick="toggleQn(this)">4</button><span class="en">（<span class="bl s"><span class="ansfill">Do</span></span>）you play tennis?</span>（テニスをしますか）</div>
+    <div><button class="qn" onclick="toggleQn(this)">5</button><span class="en">（<span class="bl s"><span class="ansfill">What</span></span>）do you eat?</span>（なにを食べますか）</div>
+    <div><button class="qn" onclick="toggleQn(this)">6</button><span class="en">（<span class="bl s"><span class="ansfill">Do</span></span>）you have a dog?</span>（犬を飼っていますか）</div>
+    <div><button class="qn" onclick="toggleQn(this)">7</button><span class="en">（<span class="bl s"><span class="ansfill">What</span></span>）sport do you like?</span>（どんなスポーツが）</div>
+    <div><button class="qn" onclick="toggleQn(this)">8</button><span class="en">（<span class="bl s"><span class="ansfill">Do</span></span>）you study math?</span>（数学を勉強しますか）</div>
+    <div class="opt"><button class="qn" onclick="toggleQn(this)">9</button><span class="en">（<span class="bl s"><span class="ansfill">What</span></span>）color do you like?</span>（どんな色が）</div>
+    <div class="opt"><button class="qn" onclick="toggleQn(this)">10</button><span class="en">（<span class="bl s"><span class="ansfill">Do</span></span>）you eat natto?</span>（納豆を食べますか）</div>
+  </div>
+  <div class="expbox"><b>見つけ方</b>　日本語に「<b>なに・どんな</b>」があるかだけを見ます。<br>ある → <span class="en">What</span>（1・3・5・7・9）　ない → <span class="en">Do</span>（2・4・6・8・10）<br>7・9のように <span class="en">What</span> のうしろに <span class="en">sport・color</span> が入ることもあります。</div>
+
+    <div class="secbar"><button class="sbtn" onclick="toggleSec(this)">答えを見る</button></div>
+  </div>
+
+  <div class="qsec">
+  <h3 class="sec sec2" style="border-left-color:#D98400;">C　正しい文には ○、まちがっている文には ✕ を書こう<button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h3>
+  <div class="grid2 vcol">
+    <div><button class="qn" onclick="toggleQn(this)">1</button><span class="en">What do you like?</span><span class="tfbox"><span class="ansmark">○</span></span></div>
+    <div><button class="qn" onclick="toggleQn(this)">2</button><span class="en">What you do like?</span><span class="tfbox"><span class="ansmark">✕</span></span></div>
+    <div><button class="qn" onclick="toggleQn(this)">3</button><span class="en">What sport do you like?</span><span class="tfbox"><span class="ansmark">○</span></span></div>
+    <div><button class="qn" onclick="toggleQn(this)">4</button><span class="en">What do you like music?</span><span class="tfbox"><span class="ansmark">✕</span></span></div>
+    <div><button class="qn" onclick="toggleQn(this)">5</button><span class="en">What do you study?</span><span class="tfbox"><span class="ansmark">○</span></span></div>
+    <div><button class="qn" onclick="toggleQn(this)">6</button><span class="en">What do you studies?</span><span class="tfbox"><span class="ansmark">✕</span></span></div>
+    <div class="opt"><button class="qn" onclick="toggleQn(this)">7</button><span class="en">What food do you eat?</span><span class="tfbox"><span class="ansmark">○</span></span></div>
+    <div class="opt"><button class="qn" onclick="toggleQn(this)">8</button><span class="en">What do you sport like?</span><span class="tfbox"><span class="ansmark">✕</span></span></div>
+  </div>
+  <div class="expbox"><b>直し方</b>　2 → <span class="en">What do you like?</span>（<span class="en">do you</span> の順に）<br>4 → <span class="en">What do you like?</span>（<span class="en">music</span> を消す）　6 → <span class="en">What do you study?</span>（s を取る）<br>8 → <span class="en">What sport do you like?</span>（<span class="en">sport</span> を <span class="en">What</span> のすぐうしろへ）</div>
+
+    <div class="secbar"><button class="sbtn" onclick="toggleSec(this)">答えを見る</button></div>
+  </div>
+
+  <div class="qsec">
+  <h3 class="sec sec2">D　答え方　正しいほうを選ぼう<button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h3>
+  <div class="hint"><span class="en">What</span> なら<b>中身</b>、<span class="en">Do</span> なら <b><span class="en">Yes / No</span></b>。先頭を見るだけです。</div>
+  <div class="grid2 one">
+    <div><button class="qn" onclick="toggleQn(this)">1</button><span class="en">What do you like?</span>　—（ア <span class="en">I like music.</span> ／イ <span class="en">Yes, I do.</span>）（<span class="bl s"><span class="ansfill">ア</span></span>）</div>
+    <div><button class="qn" onclick="toggleQn(this)">2</button><span class="en">Do you like music?</span>　—（ア <span class="en">I like music.</span> ／イ <span class="en">Yes, I do.</span>）（<span class="bl s"><span class="ansfill">イ</span></span>）</div>
+    <div><button class="qn" onclick="toggleQn(this)">3</button><span class="en">What sport do you like?</span>　—（ア <span class="en">Yes, I do.</span> ／イ <span class="en">I like soccer.</span>）（<span class="bl s"><span class="ansfill">イ</span></span>）</div>
+    <div><button class="qn" onclick="toggleQn(this)">4</button><span class="en">What do you study?</span>　—（ア <span class="en">I study math.</span> ／イ <span class="en">No, I don&#39;t.</span>）（<span class="bl s"><span class="ansfill">ア</span></span>）</div>
+    <div><button class="qn" onclick="toggleQn(this)">5</button><span class="en">Do you play tennis?</span>　—（ア <span class="en">I play tennis.</span> ／イ <span class="en">No, I don&#39;t.</span>）（<span class="bl s"><span class="ansfill">イ</span></span>）</div>
+    <div class="opt"><button class="qn" onclick="toggleQn(this)">6</button><span class="en">What food do you like?</span>　—（ア <span class="en">I like rice.</span> ／イ <span class="en">Yes, I do.</span>）（<span class="bl s"><span class="ansfill">ア</span></span>）</div>
+  </div>
+  <div class="expbox"><b>ここが大事</b>　<span class="en">What</span> の文に <span class="en">Yes / No</span> で答えると、まったく答えになりません。<br><span class="en">What</span>（1・3・4・6）→ 中身　<span class="en">Do</span>（2・5）→ <span class="en">Yes / No</span></div>
+
+    <div class="secbar"><button class="sbtn" onclick="toggleSec(this)">答えを見る</button></div>
+  </div>
+
+  <div class="ribbon">
+    <svg class="ic-l beat"><use href="#i-heart"/></svg>
+    <b>合言葉</b><span class="s"><span class="en">What</span> は<b>いちばん前</b>。そのうしろは <span class="en">do you ～?</span> のまま。答えに <span class="en">Yes / No</span> は使わない。</span>
+  </div>
+  <div class="ansbar"><span class="msg">ぜんぶ終わったら押そう</span><button class="abtn" onclick="toggleSheet(this)">全体の答えを見る</button><a class="tophome" href="index.html">トップ</a></div>
+
+  <div class="foot"><span>Here We Go! 1 ／ Unit 3-1　What do you ～?</span><span>2 / 4　文法たしかめ</span></div>
+</section>
+
+<section class="sheet">
+  <div class="toolbar"><span class="modes"><button class="mbtn m-base on" data-m="base" onclick="setMode(this,'base')">くわしく</button><button class="mbtn m-sim" data-m="simple" onclick="setMode(this,'simple')">ふつう</button><a class="mbtn m-mid" href="u3-1-mid.html">シンプル</a><a class="mbtn m-ss" href="u3-1-ss.html">超シンプル</a></span><span class="cknote"><i></i>まちがえた問題は 番号を押す</span><span class="spnote"><svg><use href="#i-sound"/></svg>英語を押すと読み上げ</span><button class="spbtn" onclick="toggleSlow(this)">ふつうの速さ</button><button class="kbtn" onclick="toggleKana(this)">ぜんぶカタカナ</button></div>
+  <div class="head">
+    <div class="tag">Unit 3 − 1 <small>レベル 1・2</small></div>
+    <div class="sub"><b>③ 文法かるく使えるページ</b><br></div>
+  </div>
+
+    <div class="qhint"><svg style="width:15px;height:15px;flex:none;color:#1F4E9C"><use href="#i-pen"/></svg><div>かくれている問題もやりたいときは、上の <b>「くわしく」</b> を押そう。</div></div>
+  <div class="half qsec">
+    <h3 class="sec">レベル1チェック　文法あなうめ<em>日本語に合うように、（　）に1語ずつ入れよう。</em><button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h3>
+    <div class="hint"><b>コツ</b>　日本語に「なに・どんな」があれば <span class="en">What</span> から始める。そのうしろは <span class="en">do you</span>。</div>
+    <ol class="q sp numq">
+      <li><button class="qn" onclick="toggleQn(this)">1</button><div class="row"><div class="qmain"><span class="jp-cue">あなたはなにが好きですか。</span>　<span class="en">（<span class="bl s"><span class="ansfill">What</span></span>）do you like?</span></div><div class="qnote">「なに」があるので <b><span class="en">What</span></b>。</div></div></li>
+      <li><button class="qn" onclick="toggleQn(this)">2</button><div class="row"><div class="qmain"><span class="jp-cue">わたしは音楽が好きです。</span>　<span class="en">I（<span class="bl s"><span class="ansfill">like</span></span>）music.</span></div><div class="qnote">答えは<b>中身</b>。ふつうの文で言います。</div></div></li>
+      <li><button class="qn" onclick="toggleQn(this)">3</button><div class="row"><div class="qmain"><span class="jp-cue">あなたはなにを勉強しますか。</span>　<span class="en">What（<span class="bl s"><span class="ansfill">do</span></span>）you study?</span></div><div class="qnote"><span class="en">What</span> のうしろは <b><span class="en">do you</span></b>。</div></div></li>
+      <li><button class="qn" onclick="toggleQn(this)">4</button><div class="row"><div class="qmain"><span class="jp-cue">あなたはサッカーが好きですか。</span>　<span class="en">（<span class="bl s"><span class="ansfill">Do</span></span>）you like soccer?</span></div><div class="qnote">「なに」がないので <b><span class="en">Do</span></b>。</div></div></li>
+      <li><button class="qn" onclick="toggleQn(this)">5</button><div class="row"><div class="qmain"><span class="jp-cue">あなたはどんなスポーツが好きですか。</span>　<span class="en">What（<span class="bl s"><span class="ansfill">sport</span></span>）do you like?</span></div><div class="qnote">「どんなスポーツ」→ <b><span class="en">What sport</span></b>。</div></div></li>
+      <li><button class="qn" onclick="toggleQn(this)">6</button><div class="row"><div class="qmain"><span class="jp-cue">あなたはなにを食べますか。</span>　<span class="en">（<span class="bl s"><span class="ansfill">What</span></span>）（<span class="bl s"><span class="ansfill">do</span></span>）you eat?</span></div><div class="qnote">（　）が2つ。<b><span class="en">What</span> → <span class="en">do</span></b> の順。</div></div></li>
+      <li><button class="qn" onclick="toggleQn(this)">7</button><div class="row"><div class="qmain"><span class="jp-cue">あなたはどんな色が好きですか。</span>　<span class="en">What（<span class="bl s"><span class="ansfill">color</span></span>）do you like?</span></div><div class="qnote">「どんな色」→ <b><span class="en">What color</span></b>。</div></div></li>
+      <li><button class="qn" onclick="toggleQn(this)">8</button><div class="row"><div class="qmain"><span class="jp-cue">わたしは数学を勉強します。</span>　<span class="en">I（<span class="bl s"><span class="ansfill">study</span></span>）math.</span></div><div class="qnote">3番の答え。<b>中身</b>をふつうの文で言う。</div></div></li>
+      <li class="opt"><button class="qn" onclick="toggleQn(this)">9</button><div class="row"><div class="qmain"><span class="jp-cue">あなたはどんな教科が好きですか。</span>　<span class="en">What subject（<span class="bl s"><span class="ansfill">do</span></span>）you like?</span></div><div class="qnote"><span class="en">What subject</span> のうしろも <b><span class="en">do you</span></b>。</div></div></li>
+      <li class="opt"><button class="qn" onclick="toggleQn(this)">10</button><div class="row"><div class="qmain"><span class="jp-cue">はい、好きです。</span>（<span class="en">Do you ～?</span> の答え）　<span class="en">Yes, I（<span class="bl s"><span class="ansfill">do</span></span>）.</span></div><div class="qnote">4番の答え。<span class="en">Do</span> なら <b><span class="en">Yes / No</span></b>。</div></div></li>
+    </ol>
+    <div class="secbar"><button class="sbtn" onclick="toggleSec(this)">答えを見る</button></div>
+  </div>
+
+  <div class="half bottom qsec">
+    <h3 class="sec">レベル2チェック　並べかえ<em>（　）の語を正しい順にならべよう。文の最初は大文字、終わりにピリオドを。</em><button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h3>
+    <div class="hint"><b>コツ</b>　語群に <span class="en">What</span> があれば<b>それが先頭</b>。そのあと <span class="en">do</span> → <span class="en">you</span> → 動詞。</div>
+    <ol class="q numq">
+      <li><button class="qn" onclick="toggleQn(this)">1</button><div class="row"><div class="qmain"><span class="jp-cue">あなたはなにが好きですか。</span>　<span class="paren en">（ like / do / you / What ）</span><div class="lines tight"><div><span class="fill2">What do you like?</span></div></div></div><div class="qnote"><span class="en">What</span> → <span class="en">do</span> → <span class="en">you</span> → <span class="en">like</span>。終わりは <b>?</b>。</div></div></li>
+      <li><button class="qn" onclick="toggleQn(this)">2</button><div class="row"><div class="qmain"><span class="jp-cue">あなたはなにを勉強しますか。</span>　<span class="paren en">（ you / study / What / do ）</span><div class="lines tight"><div><span class="fill2">What do you study?</span></div></div></div><div class="qnote">1番と同じ形。<b>順番をおぼえてしまおう。</b></div></div></li>
+      <li><button class="qn" onclick="toggleQn(this)">3</button><div class="row"><div class="qmain"><span class="jp-cue">あなたはどんなスポーツが好きですか。</span>　<span class="paren en">（ sport / do / What / you / like ）</span><div class="lines tight"><div><span class="fill2">What sport do you like?</span></div></div></div><div class="qnote"><span class="en">What sport</span> でひとかたまり。</div></div></li>
+      <li><button class="qn" onclick="toggleQn(this)">4</button><div class="row"><div class="qmain"><span class="jp-cue">わたしは音楽が好きです。</span>　<span class="paren en">（ like / I / music ）</span><div class="lines tight"><div><span class="fill2">I like music.</span></div></div></div><div class="qnote">語群に <span class="en">What</span> がない。<b>ふつうの文</b>です。</div></div></li>
+      <li><button class="qn" onclick="toggleQn(this)">5</button><div class="row"><div class="qmain"><span class="jp-cue">あなたはどんな色が好きですか。</span>　<span class="paren en">（ like / What / do / you / color ）</span><div class="lines tight"><div><span class="fill2">What color do you like?</span></div></div></div><div class="qnote">3番と同じ形。<span class="en">What color</span> が先頭。</div></div></li>
+      <li><button class="qn" onclick="toggleQn(this)">6</button><div class="row"><div class="qmain"><span class="jp-cue">あなたはサッカーが好きですか。</span>　<span class="paren en">（ soccer / Do / like / you ）</span><div class="lines tight"><div><span class="fill2">Do you like soccer?</span></div></div></div><div class="qnote">語群に <span class="en">What</span> がなく <span class="en">Do</span> がある。<b>はい／いいえの文</b>。</div></div></li>
+      <li class="opt"><button class="qn" onclick="toggleQn(this)">7</button><div class="row"><div class="qmain"><span class="jp-cue">あなたはなにを食べますか。</span>　<span class="paren en">（ eat / What / do / you ）</span><div class="lines tight"><div><span class="fill2">What do you eat?</span></div></div></div><div class="qnote">1・2番と同じ形。</div></div></li>
+    </ol>
+    <div class="secbar"><button class="sbtn" onclick="toggleSec(this)">答えを見る</button></div>
+  </div>
+
+  <div class="ansbar"><span class="msg">ぜんぶ終わったら押そう</span><button class="abtn" onclick="toggleSheet(this)">全体の答えを見る</button><a class="tophome" href="index.html">トップ</a></div>
+
+  <div class="foot"><span>Here We Go! 1 ／ Unit 3-1　What do you ～?</span><span>3 / 4　文法かるく使える</span></div>
+</section>
+
+<section class="sheet">
+  <div class="toolbar"><span class="modes"><button class="mbtn m-base on" data-m="base" onclick="setMode(this,'base')">くわしく</button><button class="mbtn m-sim" data-m="simple" onclick="setMode(this,'simple')">ふつう</button><a class="mbtn m-mid" href="u3-1-mid.html">シンプル</a><a class="mbtn m-ss" href="u3-1-ss.html">超シンプル</a></span><span class="cknote"><i></i>まちがえた問題は 番号を押す</span><span class="spnote"><svg><use href="#i-sound"/></svg>英語を押すと読み上げ</span><button class="spbtn" onclick="toggleSlow(this)">ふつうの速さ</button><button class="kbtn" onclick="toggleKana(this)">ぜんぶカタカナ</button></div>
+  <div class="head">
+    <div class="tag">Unit 3 − 1 <small>レベル 3・4</small></div>
+    <div class="sub"><b>④ 文法しっかり使えるページ</b><br></div>
+  </div>
+
+    <div class="qhint"><svg style="width:15px;height:15px;flex:none;color:#1F4E9C"><use href="#i-pen"/></svg><div>かくれている問題もやりたいときは、上の <b>「くわしく」</b> を押そう。</div></div>
+  <div class="half qsec">
+    <h3 class="sec">レベル3チェック　和文英訳<em>次の日本語を英語にしよう。</em><button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h3>
+    <ol class="q numq">
+      <li><button class="qn" onclick="toggleQn(this)">1</button><div class="row"><div class="qmain">あなたはなにが好きですか。<div class="lines"><div><span class="fill2">What do you like?</span></div></div></div><div class="qnote">4語。<span class="en">What</span> → <span class="en">do</span> → <span class="en">you</span> → 動詞。</div></div></li>
+      <li><button class="qn" onclick="toggleQn(this)">2</button><div class="row"><div class="qmain">わたしは音楽が好きです。<div class="lines"><div><span class="fill2">I like music.</span></div></div></div><div class="qnote">答えは<b>中身</b>。<span class="en">Yes, I do.</span> ではありません。</div></div></li>
+      <li><button class="qn" onclick="toggleQn(this)">3</button><div class="row"><div class="qmain">あなたはどんなスポーツが好きですか。<div class="lines"><div><span class="fill2">What sport do you like?</span></div></div></div><div class="qnote"><span class="en">sport</span> は <span class="en">What</span> のすぐうしろ。</div></div></li>
+      <li><button class="qn" onclick="toggleQn(this)">4</button><div class="row"><div class="qmain">あなたはなにを勉強しますか。<div class="lines"><div><span class="fill2">What do you study?</span></div></div></div><div class="qnote"><span class="en">study</span> は原形（もとの形）のまま。</div></div></li>
+      <li><button class="qn" onclick="toggleQn(this)">5</button><div class="row"><div class="qmain">あなたはどんな食べ物が好きですか。<div class="lines"><div><span class="fill2">What food do you like?</span></div></div></div><div class="qnote">3番と同じ形。<span class="en">What food</span>。</div></div></li>
+      <li class="opt"><button class="qn" onclick="toggleQn(this)">6</button><div class="row"><div class="qmain">あなたはサッカーが好きですか。<div class="lines"><div><span class="fill2">Do you like soccer?</span></div></div></div><div class="qnote">「なに」がないので <span class="en">Do</span> の文。混ぜないこと。</div></div></li>
+    </ol>
+    <div class="hintwrap"><button class="hbtn" onclick="toggleHint(this)">どうしてもわからない時のヒント</button>
+    <div class="faint"><span class="en">like ／ study ／ music ／ sport ／ food ／ soccer</span></div></div>
+    <div class="secbar"><button class="sbtn" onclick="toggleSec(this)">答えを見る</button></div>
+  </div>
+
+  <div class="half bottom qsec">
+    <h3 class="sec">レベル4チェック　自由英作文<em>友だちに「なにが好きか」をたずねる文を書こう</em><button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h3>
+    <div class="cond">
+      <div class="h"><svg class="ic"><use href="#i-pen"/></svg> 条件</div>
+      <ul>
+        <li><span class="en">What do you ～?</span> の文を <b>2つ以上</b></li>
+        <li><span class="en">What</span> のうしろにことばを足した文（<span class="en">What sport ～</span> など）を <b>1つ以上</b></li>
+        <li>それぞれの答えも <b>中身で書く</b></li>
+      </ul>
+    </div>
+    <div class="lines">
+      <div><span class="fill2"><span class="exlab">書き方の例</span>What do you like? — I like music.</span></div>
+      <div><span class="fill2">What sport do you like? — I like soccer.</span></div>
+      <div><span class="fill2">What food do you eat? — I eat rice.</span></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div class="modelnote">これは例です。同じでなくてかまいません。スポーツ・教科・色・食べ物 のどれかを聞いてみよう。</div>
+    <div class="checklist">
+      <span class="key">What のうしろは do you の順</span>
+      <span>答えに Yes / No を使っていない</span>
+      <span>足すことばは What のすぐうしろ</span>
+      <span>終わりは ?</span>
+    </div>
+    <div class="ribbon">
+      <svg class="ic-l beat"><use href="#i-heart"/></svg>
+      <b>書けたら 見直し</b><span class="s">じぶんの文の答えに○をつけよう。<span class="en">What</span> の文の答えが <span class="en">Yes</span> や <span class="en">No</span> なら、そこがまちがい。</span>
+    </div>
+    <div class="secbar"><button class="sbtn" onclick="toggleSec(this)">答えを見る</button></div>
+  </div>
+    <div class="retrybar">
+    <span class="msg">まちがえた問題の<b>番号</b>を押してから、このボタンを押そう</span>
+    <span class="rcount" id="rcount">0問</span>
+    <button class="rbtn" id="rbtn" onclick="makeRetry()" disabled>まちがったものを解き直し</button>
+    <span class="rmsg" id="rmsg"></span>
+  </div>
+
+<div class="ansbar"><span class="msg">ぜんぶ終わったら押そう</span><button class="abtn" onclick="toggleSheet(this)">全体の答えを見る</button><a class="tophome" href="index.html">トップ</a></div>
+
+  <div class="foot"><span>Here We Go! 1 ／ Unit 3-1　What do you ～?</span><span>4 / 4　文法しっかり使える</span></div>
+</section>
+
+<script>
+// ===== カタカナ辞書 =====
+const KANA = {
+  "a":"ア","am":"アム","i":"アイ","i'm":"アイム","is":"イズ",
+  "australia":"オーストレイリア","japan":"ジャパン","nagano":"ナガノ",
+  "eri":"エリ","ken":"ケン","tina":"ティナ","yumi":"ユミ","yuta":"ユウタ",
+  "student":"ステューデント","fan":"ファン","soccer":"サッカー","baseball":"ベイスボール",
+  "tennis":"テニス","dog":"ドッグ","dogs":"ドッグズ","cat":"キャット","cats":"キャッツ",
+  "music":"ミューズィック","tv":"ティーヴィー",
+  "from":"フロム","happy":"ハピィ","hungry":"ハングリィ","today":"トゥデイ",
+  "twelve":"トゥエルヴ","thirteen":"サーティーン",
+  "like":"ライク","play":"プレイ","have":"ハヴ","run":"ラン","watch":"ウォッチ",
+  "fast":"ファスト","well":"ウェル","not":"ノット","do":"ドゥー","don't":"ドウント",
+  "what":"ワット","you":"ユー","do":"ドゥー","yes":"イエス","no":"ノウ","want":"ウォント","study":"スタディ","eat":"イート","subject":"サブジェクト","color":"カラー","sport":"スポート","food":"フード","blue":"ブルー","red":"レッド","breakfast":"ブレックファスト","usually":"ユージュアリィ","after":"アフター","school":"スクール","rice":"ライス",
+  "spring":"スプリング","natto":"ナットウ","fish":"フィッシュ","milk":"ミルク",
+  "english":"イングリッシュ","soccer":"サッカー","sports":"スポーツ",
+  // ===== v2: 共通語の追加 =====
+  "you":"ユー","your":"ユア","yes":"イエス","no":"ノウ","what":"ワット",
+  "who":"フー","where":"ウェア","when":"ウェン","how":"ハウ","why":"ワイ",
+  "where's":"ウェアズ","when's":"ウェンズ","who's":"フーズ","what's":"ワッツ",
+  "it's":"イッツ","he's":"ヒーズ","she's":"シーズ","you're":"ユア","that's":"ザッツ",
+  "let's":"レッツ","isn't":"イズント","aren't":"アーント","wasn't":"ワズント",
+  "weren't":"ワーント","doesn't":"ダズント","didn't":"ディドゥント","can't":"キャント",
+  "cannot":"キャナット","does":"ダズ","did":"ディッド","was":"ワズ","were":"ワー",
+  "he":"ヒー","she":"シー","it":"イット","we":"ウィー","they":"ゼイ","this":"ズィス",
+  "that":"ザット","these":"ズィーズ","those":"ゾウズ","there":"ゼア","here":"ヒア",
+  "in":"イン","on":"オン","at":"アット","to":"トゥ","of":"オヴ","and":"アンド",
+  "or":"オア","but":"バット","under":"アンダー","near":"ニア","by":"バイ","with":"ウィズ",
+  "for":"フォー","after":"アフター","before":"ビフォー","every":"エヴリィ","day":"デイ",
+  "now":"ナウ","then":"ゼン","yesterday":"イエスタデイ","tomorrow":"トゥモロウ",
+  "last":"ラスト","next":"ネクスト","week":"ウィーク","night":"ナイト","morning":"モーニング",
+  "eat":"イート","ate":"エイト","go":"ゴウ","went":"ウェント","see":"スィー","saw":"ソー",
+  "get":"ゲット","got":"ガット","make":"メイク","made":"メイド","had":"ハッド","has":"ハズ",
+  "study":"スタディ","studies":"スタディーズ","studied":"スタディド","live":"リヴ","lives":"リヴズ",
+  "cook":"クック","sing":"スィング","swim":"スウィム","dance":"ダンス","read":"リード",
+  "write":"ライト","speak":"スピーク","want":"ウォント","help":"ヘルプ","open":"オウプン",
+  "close":"クロウズ","look":"ルック","listen":"リスン","come":"カム","take":"テイク",
+  "jump":"ジャンプ","walk":"ウォーク","talk":"トーク","practice":"プラクティス",
+  "visit":"ヴィズィット","enjoy":"エンジョイ","stop":"スタップ","sit":"シット","stand":"スタンド",
+  "bag":"バッグ","desk":"デスク","table":"テイブル","room":"ルーム","school":"スクール",
+  "library":"ライブラリィ","park":"パーク","station":"ステイション","home":"ホウム",
+  "book":"ブック","books":"ブックス","pen":"ペン","cap":"キャップ","bike":"バイク",
+  "lunch":"ランチ","dinner":"ディナー","breakfast":"ブレックファスト","rice":"ライス",
+  "sushi":"スーシ","water":"ウォーター","picture":"ピクチャ","guitar":"ギター",
+  "piano":"ピアノ","math":"マス","science":"サイエンス","subject":"サブジェクト",
+  "color":"カラー","sport":"スポート","sports":"スポーツ","food":"フード",
+  "friend":"フレンド","brother":"ブラザー","sister":"スィスター","father":"ファーザー",
+  "mother":"マザー","teacher":"ティーチャー","doctor":"ダクター","singer":"スィンガー",
+  "girl":"ガール","boy":"ボイ","man":"マン","woman":"ウーマン","birthday":"バースデイ",
+  "kind":"カインド","tall":"トール","nice":"ナイス","cute":"キュート","busy":"ビズィ",
+  "tired":"タイアド","free":"フリー","sick":"スィック","sleepy":"スリーピィ","fun":"ファン",
+  "good":"グッド","well":"ウェル","high":"ハイ","please":"プリーズ","together":"トゥゲザー",
+  "monday":"マンデイ","sunday":"サンデイ","saturday":"サタデイ","summer":"サマー",
+  "winter":"ウィンター","august":"オーガスト","july":"ジュライ","america":"アメリカ",
+  "paris":"パリス","tokyo":"トウキョウ","kyoto":"キョウト","mike":"マイク","emma":"エマ",
+  "saki":"サキ","six":"スィックス","seven":"セヴン","five":"ファイヴ","ten":"テン"
+};
+
+// ===== 英単語にカタカナを付ける =====
+(function attachKana(){
+  const SEL = '.en, .exline .s, .judge .ex, .judge .ttl span, .eqbox .eq, .hero .big, .fill2, .ansfill, table.kind td.e, .model .ex';
+  document.querySelectorAll(SEL).forEach(el=>{
+    if(el.dataset.kanaDone) return;
+    if(el.closest('.bad, .xm, .x, s')) return;   // ✕ の誤答例にはカタカナを付けない
+    el.dataset.kanaDone = '1';
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    const nodes = []; let n;
+    while(n = walker.nextNode()) nodes.push(n);
+    nodes.forEach(node=>{
+      if(!/[A-Za-z]/.test(node.nodeValue)) return;
+      if(node.parentElement.classList.contains('rb')) return;
+      if(node.parentElement.closest('.bad, .xm, .x, s')) return;
+      const frag = document.createDocumentFragment();
+      node.nodeValue.split(/([A-Za-z][A-Za-z']*)/).forEach(part=>{
+        const key = part.toLowerCase().replace(/[’]/g,"'");
+        if(KANA[key]){
+          const ru = document.createElement('ruby');
+          ru.className = 'rb';
+          ru.appendChild(document.createTextNode(part));
+          const rt = document.createElement('rt');
+          rt.textContent = KANA[key];
+          ru.appendChild(rt);
+          frag.appendChild(ru);
+        } else {
+          frag.appendChild(document.createTextNode(part));
+        }
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+  });
+})();
+
+function toggleKana(btn){
+  const s = btn.closest('.sheet');
+  const on = s.classList.toggle('showkana');
+  btn.textContent = on ? 'ぜんぶ消す' : 'ぜんぶカタカナ';
+  btn.classList.toggle('on', on);
+  s.querySelectorAll('.blk-sec, .qsec').forEach(b => {
+    b.classList.toggle('showkana', on);
+    const x = b.querySelector('.ksm');
+    if(x){ x.textContent = on ? 'カタカナを消す' : 'カタカナ';
+           x.classList.toggle('on', on); }
+  });
+}
+
+function toggleSheet(btn){
+  const s = btn.closest('.sheet');
+  const on = s.classList.toggle('showans');
+  btn.textContent = on ? '全体の答えをかくす' : '全体の答えを見る';
+  btn.classList.toggle('on', on);
+  s.querySelectorAll('.qsec').forEach(q=>{
+    q.classList.toggle('showans', on);
+    const b = q.querySelector('.sbtn');
+    if(b){ b.textContent = on ? '答えをかくす' : '答えを見る'; b.classList.toggle('on', on); }
+  });
+  if(on) btn.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function toggleSec(btn){
+  const s = btn.closest('.qsec');
+  const on = s.classList.toggle('showans');
+  btn.textContent = on ? '答えをかくす' : '答えを見る';
+  btn.classList.toggle('on', on);
+}
+function toggleQz(btn){
+  const i = btn.closest('.qzi');
+  const on = i.classList.toggle('open');
+  btn.textContent = on ? 'とじる' : '答え';
+  btn.classList.toggle('on', on);
+}
+// ===== v2: エネルギーゲージ（進んだ量を乾電池で表す） =====
+(function energyGauge(){
+  const fill = document.getElementById('gfill');
+  const pct  = document.getElementById('gpct');
+  if(!fill) return;
+  let shown = -1;
+  function update(){
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    const r = max > 0 ? window.scrollY / max : 0;
+    const p = Math.max(0, Math.min(100, Math.round(r * 10) * 10));
+    if(p === shown) return;
+    shown = p;
+    fill.style.height = p + '%';
+    pct.textContent = p + '%';
+  }
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+})();
+
+// ===== v2: アナログタイマー（30分で一周。セット全体の時間を計る） =====
+(function setTimer(){
+  const box  = document.getElementById('clock');
+  const pie  = document.getElementById('cpie');
+  const hand = document.getElementById('chand');
+  const lab  = document.getElementById('cmin');
+  if(!box) return;
+  const FULL = 30 * 60;           // 30分で一周
+  const WARN = 20 * 60;           // 20分を越えたら赤く
+  const KEY  = 'hwg_timer_' + location.pathname;
+  let sec = 0;
+  try{ sec = parseInt(sessionStorage.getItem(KEY) || '0', 10) || 0; }catch(e){}
+
+  function sector(a){             // 12時から時計回りに a 度ぶんの扇形
+    if(a <= 0) return '';
+    if(a >= 359.9) a = 359.9;
+    const r = 17, c = 20, rad = a * Math.PI / 180;
+    const x = c + r * Math.sin(rad), y = c - r * Math.cos(rad);
+    return 'M' + c + ',' + c + ' L' + c + ',' + (c - r) +
+           ' A' + r + ',' + r + ' 0 ' + (a > 180 ? 1 : 0) + ',1 ' +
+           x.toFixed(2) + ',' + y.toFixed(2) + ' Z';
+  }
+  function draw(){
+    const t = Math.min(sec, FULL);
+    const a = t / FULL * 360;
+    pie.setAttribute('d', sector(a));
+    hand.setAttribute('transform', 'rotate(' + (sec / FULL * 360) % 360 + ',20,20)');
+    lab.textContent = Math.floor(sec / 60) + '分';
+    box.classList.toggle('over', sec >= WARN);
+  }
+  draw();
+  setInterval(() => {
+    if(document.hidden) return;
+    sec++;
+    try{ sessionStorage.setItem(KEY, String(sec)); }catch(e){}
+    draw();
+  }, 1000);
+})();
+
+// ===== v3: ブロックごとのカタカナ =====
+function toggleKanaBlock(btn){
+  const b = btn.closest('.blk-sec, .qsec');
+  if(!b) return;
+  const on = b.classList.toggle('showkana');
+  btn.textContent = on ? 'カタカナを消す' : 'カタカナ';
+  btn.classList.toggle('on', on);
+}
+
+// ===== v3: 問題番号を押してチェック =====
+function toggleQn(btn){
+  btn.classList.toggle('on');
+  ckCount();
+}
+function ckCount(){
+  const n = document.querySelectorAll('.qn.on').length;
+  const c = document.getElementById('rcount');
+  const b = document.getElementById('rbtn');
+  if(c) c.textContent = n + '問';
+  if(b) b.disabled = (n === 0);
+}
+
+// ===== v3: まちがえた問題だけの解き直しページを作る =====
+function makeRetry(){
+  const picked = [...document.querySelectorAll('.qn.on')];
+  const msg = document.getElementById('rmsg');
+  if(msg) msg.textContent = '';
+  if(!picked.length) return;
+
+  const groups = [];
+  picked.forEach(cb => {
+    const item = cb.closest('li') || cb.closest('.grid2 > div');
+    if(!item) return;
+    const sec = cb.closest('.qsec');
+    const h = sec && sec.querySelector('h3');
+    const head = h ? h.cloneNode(true) : null;
+    if(head) head.querySelectorAll('.ksm').forEach(x => x.remove());
+    const kind = item.tagName === 'LI' ? 'ol' : 'grid2';
+    const key = (head ? head.textContent.trim() : '') + '|' + kind;
+    let g = groups.find(x => x.key === key);
+    if(!g){ g = {key, head: head ? head.outerHTML : '', kind, items: []}; groups.push(g); }
+    const c = item.cloneNode(true);
+    c.querySelectorAll('.qn').forEach(x => {
+      x.classList.remove('on'); x.classList.add('qnst'); x.removeAttribute('onclick');
+    });
+    g.items.push(c.outerHTML);
+  });
+
+  let body = '';
+  groups.forEach(g => {
+    body += g.head;
+    body += (g.kind === 'ol')
+      ? '<ol class="q numq">' + g.items.join('\n') + '</ol>'
+      : '<div class="grid2">' + g.items.join('\n') + '</div>';
+  });
+
+  const styles = [...document.querySelectorAll('style')].map(s => s.outerHTML).join('\n');
+  const fonts  = [...document.querySelectorAll('link[rel="stylesheet"]')].map(l => l.outerHTML).join('\n');
+  const defs   = (document.querySelector('svg[width="0"]') || {outerHTML:''}).outerHTML;
+  const tagEl  = document.querySelector('.head .tag');
+  const title  = tagEl ? (tagEl.firstChild.textContent || '').trim() : '';
+
+  const html = '<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">'
+    + '<meta name="viewport" content="width=device-width, initial-scale=1.0">'
+    + '<title>解き直し｜' + title + '</title>' + fonts + styles
+    + '<style>.gauge{display:none;}.sheet{min-height:0;}</style></head><body>'
+    + defs
+    + '<section class="sheet showans-host">'
+    + '<div class="toolbar">'
+    + '<span class="cknote">まちがえた問題だけを集めました</span>'
+    + '<button class="kbtn" onclick="tk(this)">カタカナ</button></div>'
+    + '<div class="head"><div class="tag">' + title + ' <small>解き直し</small></div>'
+    + '<div class="sub"><b>まちがえた問題</b></div></div>'
+    + '<div class="hint">もう一度ノートに解いてから、下の「答えを見る」を押そう。</div>'
+    + body
+    + '<div class="ansbar"><span class="msg">とけたら押そう</span>'
+    + '<button class="abtn" onclick="ta(this)">答えを見る</button><a class="tophome" href="index.html">トップ</a></div>'
+    + '<div class="foot"><span>' + title + '　解き直し</span>'
+    + '<span>まちがえた ' + picked.length + ' 問</span></div>'
+    + '</section>'
+    + '<script>'
+    + 'var SV=null;function pv(){var vs=speechSynthesis.getVoices();SV=vs.filter(function(v){return /^en/i.test(v.lang);})[0]||null;}if(window.speechSynthesis){pv();speechSynthesis.addEventListener("voiceschanged",pv);document.addEventListener("click",function(e){var el=e.target.closest(".sp");if(!el)return;var c=el.cloneNode(true);c.querySelectorAll("rt").forEach(function(x){x.remove();});if(!el.closest(".showans"))c.querySelectorAll(".ansfill,.fill2,.ansmark").forEach(function(x){x.remove();});var t=c.textContent.replace(/[()（）]/g," ").replace(/[^\x20-\x7E]/g," ").replace(/\s+/g," ").trim();if(!t||!/[A-Za-z]/.test(t))return;speechSynthesis.cancel();el.classList.add("playing");var u=new SpeechSynthesisUtterance(t);u.lang=(SV&&SV.lang)||"en-US";if(SV)u.voice=SV;u.rate=0.6;u.onend=u.onerror=function(){el.classList.remove("playing");};speechSynthesis.speak(u);});}'
+    + 'function tk(b){var s=b.closest(".sheet");var on=s.classList.toggle("showkana");'
+    + 'b.textContent=on?"カタカナを消す":"カタカナ";b.classList.toggle("on",on);}'
+    + 'function ta(b){var s=b.closest(".sheet");var on=s.classList.toggle("showans");'
+    + 'b.textContent=on?"答えをかくす":"答えを見る";b.classList.toggle("on",on);'
+    + 's.querySelectorAll(".qsec").forEach(function(q){q.classList.toggle("showans",on);});}'
+    + '<\/script></body></html>';
+
+  // v22: about:blank への document.write だと、タブレットで viewport が効かず
+  //      ページ全体が極小表示になる。Blob URL で本物のページとして開く。
+  var opened = null;
+  try{
+    var blob = new Blob([html], {type:'text/html;charset=utf-8'});
+    opened = window.open(URL.createObjectURL(blob), '_blank');
+  }catch(err){ opened = null; }
+  if(!opened){
+    opened = window.open('', '_blank');
+    if(opened){ opened.document.open(); opened.document.write(html); opened.document.close(); }
+  }
+  if(!opened){ if(msg) msg.textContent = '新しいページが開けませんでした。ブラウザのポップアップ許可を確認してください。'; return; }
+}
+
+// ===== v5: 英語を押すと読み上げる（Web Speech API） =====
+const SPEECH = {slow:true, voice:null, el:null};   // v23: 既定は ゆっくり
+
+function toggleSlow(btn){
+  SPEECH.slow = !SPEECH.slow;
+  document.querySelectorAll('.spbtn').forEach(b => {
+    b.classList.toggle('on', !SPEECH.slow);
+    b.textContent = SPEECH.slow ? 'ふつうの速さ' : 'ゆっくり';
+  });
+}
+
+(function initSpeech(){
+  if(!('speechSynthesis' in window)){
+    document.querySelectorAll('.spnote, .spbtn').forEach(e => e.remove());
+    return;
+  }
+  function pickVoice(){
+    const vs = speechSynthesis.getVoices();
+    SPEECH.voice = vs.find(v => /^en[-_]US/i.test(v.lang))
+                || vs.find(v => /^en[-_]GB/i.test(v.lang))
+                || vs.find(v => /^en/i.test(v.lang)) || null;
+  }
+  pickVoice();
+  speechSynthesis.addEventListener('voiceschanged', pickVoice);
+
+  // 読み上げ対象に .sp を付ける（まちがいの例ははずす）
+  const SEL = '.en, .exline .s, .judge .ex, .judge .ttl span, .eqbox .eq, '
+            + '.hero .big, .fill2, .ansfill, table.kind td.e, .model .ex';
+  document.querySelectorAll('ol.q.sp, ul.sp').forEach(o => o.classList.remove('sp'));
+  document.querySelectorAll(SEL).forEach(el => {
+    if(el.closest('.bad, .xm, .x, s, .qzq')) return;
+    if(el.closest('.hbtn, .kbtn, .ksm, .abtn, .sbtn, .qzb, .rbtn, .spbtn')) return;
+    el.classList.add('sp');
+  });
+
+  function textOf(el){
+    const c = el.cloneNode(true);
+    c.querySelectorAll('rt').forEach(x => x.remove());          // カタカナは読まない
+    c.querySelectorAll('br').forEach(b => b.replaceWith(document.createTextNode('. ')));
+    // 答えが隠れているときは、答えを読み上げない
+    if(!el.closest('.showans')){
+      c.querySelectorAll('.ansfill, .fill2, .ansmark').forEach(x => x.remove());
+    }
+    let t = c.textContent;
+    t = t.replace(/[（）()]/g, ' ')
+         .replace(/[／]/g, ' , ')
+         .replace(/[～〜]/g, ' ')
+         .replace(/[‘’]/g, "'")
+         .replace(/[^\x20-\x7E]/g, ' ')       // 日本語は読まない
+         .replace(/\s*,\s*,+/g, ' , ')
+         .replace(/\s+/g, ' ')
+         .trim();
+    return t;
+  }
+
+  document.addEventListener('click', e => {
+    // v22: 番号ボタンなどの操作は読み上げない（英語を押したときだけ読む）
+    if(e.target.closest('.qn, button, a, input, select, label, summary')) return;
+    const el = e.target.closest('.sp');
+    if(!el) return;
+    if(el.tagName === 'OL' || el.tagName === 'UL' || el.tagName === 'LI') return;
+    const t = textOf(el);
+    if(!t || !/[A-Za-z]/.test(t)) return;
+    try{ speechSynthesis.cancel(); }catch(err){}
+    if(SPEECH.el) SPEECH.el.classList.remove('playing');
+    SPEECH.el = el;
+    el.classList.add('playing');
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = (SPEECH.voice && SPEECH.voice.lang) || 'en-US';
+    if(SPEECH.voice) u.voice = SPEECH.voice;
+    u.rate = SPEECH.slow ? 0.6 : 0.9;
+    u.pitch = 1;
+    u.onend = u.onerror = () => { el.classList.remove('playing'); };
+    try{ speechSynthesis.speak(u); }
+    catch(err){ el.classList.remove('playing'); }
+  });
+})();
+
+function setMode(btn, mode){
+  var simple = (mode === 'simple');
+  document.querySelectorAll('.sheet').forEach(function(s){ s.classList.toggle('simple', simple); });
+  document.querySelectorAll('.modes .mbtn').forEach(function(b){
+    if(b.dataset.m) b.classList.toggle('on', b.dataset.m === mode);
+  });
+  btn.closest('.sheet').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function toggleMore(btn){
+  const on = !btn.classList.contains('on');
+  document.querySelectorAll('.sheet').forEach(function(s){
+    s.classList.toggle('simple', on);
+  });
+  document.querySelectorAll('.mbtn').forEach(function(b){
+    b.firstChild.nodeValue = on ? '基本版 ' : 'シンプル版 ';
+    b.classList.toggle('on', on);
+  });
+  btn.closest('.sheet').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function toggleMini(btn){
+  var m = btn.parentNode;
+  var on = m.classList.toggle('open');
+  var pm = btn.querySelector('.pm');
+  if (pm) pm.textContent = on ? '−' : '＋';
+}
+
+function toggleHint(btn){
+  const w = btn.closest('.hintwrap');
+  const on = w.classList.toggle('open');
+  btn.textContent = on ? 'ヒントをとじる' : 'どうしてもわからない時のヒント';
+  btn.classList.toggle('on', on);
+}
+
+
+/* 他の版から「ふつう」を選んで来たとき */
+if(/[?&]m=futsu(&|$)/.test(location.search)){
+  document.querySelectorAll('.sheet').forEach(function(x){ x.classList.add('simple'); });
+  document.querySelectorAll('.modes .mbtn').forEach(function(b){
+    if(b.dataset.m) b.classList.toggle('on', b.dataset.m === 'simple');
+  });
+}
+</script>
+</body>
+</html>
