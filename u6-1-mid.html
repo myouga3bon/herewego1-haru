@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 6-1｜シンプル版</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2F2F3A; --sub:#6E6E7C; --paper:#FFFCF3; --card:#FFFFFF; --rule:#EDE6D6;
+  --wh:#7A2FD0;      /* Where */
+  --pl:#0E7A54;      /* 場所 */
+  --be:#1F4E9C;      /* be動詞 */
+  --gv:#C2185B;      /* 一般動詞 */
+  --pen:#FF5CA8; --key:#1F4E9C; --warn:#B5273F;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{background:var(--paper);color:var(--ink);
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+  font-size:16.5px;line-height:2.0;padding:0 14px 60px;-webkit-text-size-adjust:100%;}
+.en{font-family:"Lexend",sans-serif;font-weight:600;letter-spacing:.2px;}
+ruby rt{font-family:"Zen Maru Gothic",sans-serif;font-size:.5em;font-weight:500;
+  color:#8C8C9A;line-height:1.1;display:none;}
+body.kana ruby rt{display:revert;}
+.wrap{max-width:760px;margin:0 auto;}
+
+/* ---- ヘッダー ---- */
+header{text-align:center;padding:20px 0 8px;}
+.tag{display:inline-block;background:#FFE9F4;border:2px solid var(--pen);color:#C2185B;
+  border-radius:999px;padding:2px 16px;font-weight:900;font-size:13px;margin-bottom:8px;}
+.modes{display:inline-flex;align-items:center;gap:6px;margin-bottom:9px;flex-wrap:wrap;
+  justify-content:center;}
+.modes .mbtn{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:12.5px;
+  border-radius:999px;padding:2px 14px 3px;cursor:pointer;line-height:1.5;
+  display:inline-flex;align-items:center;text-decoration:none;flex:none;
+  border:2px solid #9BC96B;background:#F4FBEC;color:#4F8C1F;}
+.modes .mbtn.m-sim{border-color:#9AB6E0;background:#F4F8FD;color:#2E68C4;}
+.modes .mbtn.m-ss{border-color:#FF5CA8;background:#FFF0F7;color:#C2185B;}
+.modes .mbtn.m-ss.on{background:#C2185B;border-color:#C2185B;color:#fff;cursor:default;}
+.modes .mbtn:hover{filter:brightness(.97);}
+@media print{.modes{display:none;}}
+.ksm{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:12px;
+  border:2px solid #D8C49A;border-radius:999px;padding:2px 13px;cursor:pointer;
+  background:#FFFBF2;color:#A8884A;margin-left:auto;flex:none;line-height:1.6;}
+.ksm:hover{border-color:#C88A16;color:#8A5A0B;}
+.ksm.on{background:#C88A16;border-color:#C88A16;color:#fff;}
+@media print{.ksm{display:none;}}
+h1{font-size:30px;font-weight:900;margin:0;line-height:1.3;color:var(--wh);}
+h1 small{display:block;font-size:15px;color:var(--sub);font-weight:700;margin-top:4px;}
+
+/* ---- カード ---- */
+.card{background:var(--card);border:2px solid var(--rule);border-radius:18px;
+  padding:20px 22px 24px;margin:18px 0;box-shadow:0 3px 0 rgba(0,0,0,.04);}
+.card > h2{display:flex;align-items:center;gap:11px;margin:0 0 12px;font-size:20px;
+  font-weight:900;line-height:1.4;}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--wh);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  font-family:"Lexend",sans-serif;font-weight:700;}
+.card p{margin:8px 0;}
+.big{font-size:15px;}
+
+/* ---- 大きな式 ---- */
+.form{background:#F6F2FF;border:2px dashed #C9AEF2;border-radius:14px;
+  padding:14px 16px;margin:14px 0;text-align:center;font-size:21px;line-height:1.9;}
+.form .w{color:var(--wh);font-weight:700;}
+.form .b{color:var(--be);font-weight:700;}
+.form .g{color:var(--gv);font-weight:700;}
+.form .p{color:var(--pl);font-weight:700;}
+.form small{display:block;font-size:13px;color:var(--sub);margin-top:4px;}
+
+/* ---- 例文 ---- */
+.ex{border-left:6px solid var(--pen);background:#FFF8FC;border-radius:0 12px 12px 0;
+  padding:10px 14px;margin:12px 0;}
+.ex .e{font-size:19px;line-height:2.4;}
+.ex .j{font-size:14px;color:#55555F;margin-top:2px;}
+.ex .a{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed #F0C6DD;}
+.ex .a .lb{font-size:12px;font-weight:900;color:var(--pl);margin-right:6px;}
+
+/* ---- 注意・ポイント ---- */
+.tip{background:#FFFAE8;border:2px solid #F0D27A;border-radius:12px;
+  padding:11px 15px;margin:13px 0;font-size:15px;}
+.tip b{color:#9A6B06;}
+.ng{background:#FFF1F2;border:2px solid #F2B8BE;border-radius:12px;
+  padding:11px 15px;margin:13px 0;font-size:15px;}
+.ng b{color:var(--warn);}
+.ok{color:var(--pl);font-weight:700;}
+.bad{color:var(--warn);font-weight:700;text-decoration:line-through;}
+
+/* ---- 場所の絵 ---- */
+.pics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0;}
+.pic{border:2px solid var(--rule);border-radius:12px;padding:8px 4px 10px;text-align:center;}
+.pic svg{width:62px;height:52px;}
+.pic .w2{display:block;font-family:"Lexend",sans-serif;font-weight:700;font-size:16px;
+  color:var(--pl);margin-top:2px;}
+.pic .j2{display:block;font-size:12.5px;color:var(--sub);}
+
+/* ---- ミニチェック（解説の とちゅうに はさむ 軽い確認） ---- */
+.mini{background:#F2F8FF;border:2px solid #AECBEC;border-radius:14px;
+  padding:12px 15px 14px;margin:15px 0 4px;}
+.mini .mh{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:900;
+  color:#2E6FBF;margin-bottom:5px;}
+.mini .mh .dot{width:9px;height:9px;border-radius:50%;background:#2E6FBF;flex:none;}
+.mini .mq{font-size:16.5px;font-weight:700;margin-bottom:9px;line-height:1.8;}
+.mini .mo{display:flex;gap:9px;flex-wrap:wrap;}
+.opt{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:16px;
+  border:2.5px solid #AECBEC;border-radius:12px;padding:7px 18px;cursor:pointer;
+  background:#fff;color:#2F2F3A;line-height:1.7;}
+.opt .en{font-weight:700;}
+.opt:hover{border-color:#5E9BE0;}
+.opt:active{transform:translateY(2px);}
+.opt.sel{border-color:#0E7A54;background:#E7F6EF;color:#0E7A54;}
+.opt.sel.miss{border-color:var(--warn);background:#FFF1F3;color:var(--warn);}
+.fb{display:none;margin-top:9px;font-size:15px;line-height:1.8;font-weight:700;}
+.fb.y{color:#0E7A54;} .fb.n{color:var(--warn);}
+.mini.yes .fb.y{display:block;}
+.mini.miss .fb.n{display:block;}
+@media print{.mini{break-inside:avoid;} .fb.y{display:block;}}
+
+/* ---- 練習 ---- */
+.q{margin:14px 0 0;}
+.q .qh{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:900;
+  margin:0 0 4px;color:var(--be);}
+.q .qh .n2{flex:none;background:var(--be);color:#fff;border-radius:7px;
+  padding:0 9px;font-size:14px;font-family:"Lexend",sans-serif;}
+.q .qs{font-size:13.5px;color:var(--sub);margin:0 0 10px;}
+ol.items{list-style:none;margin:0;padding:0;}
+ol.items > li{display:flex;gap:10px;align-items:flex-start;
+  padding:9px 0;border-bottom:1px dashed #E8E2D4;}
+.qn{position:relative;flex:none;width:28px;height:28px;border-radius:50%;margin-top:4px;
+  border:2px solid #9FC2E8;background:#F2F8FF;color:var(--be);
+  font-family:"Lexend",sans-serif;font-weight:700;font-size:13px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+.qn:hover{border-color:#5E9BE0;background:#E3F0FF;}
+.qn.on{background:#FFF1F3;border-color:var(--warn);color:transparent;}
+.qn.on::after{content:"✓";position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;font-size:19px;line-height:1;
+  color:var(--warn);font-weight:900;pointer-events:none;}
+ol.items > li.wrong{background:#FFF5F6;border-radius:10px;}
+body.redoing .card:not(.prac){display:none;}
+body.redoing ol.items > li:not(.wrong){display:none;}
+body.redoing .q.nohit{display:none;}
+body.redoing .cknote,body.redoing .abar.all{display:none;}
+body.redoing .prac > h2 .ttl2::after{content:"（まちがえた問題）";font-size:14px;color:var(--warn);}
+.rbtn.back{background:#0E7A54;}
+.cknote{font-size:13px;color:#7E93A8;margin:2px 0 8px;display:flex;align-items:center;gap:7px;}
+.cknote i{display:inline-block;width:17px;height:17px;border:2px solid #9FC2E8;
+  border-radius:50%;background:#F2F8FF;flex:none;}
+.redo{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:16px;
+  padding-top:14px;border-top:2px dashed #E8E2D4;flex-wrap:wrap;}
+.redo .msg{font-size:13.5px;color:var(--sub);margin-right:auto;}
+.redo .cnt{font-family:"Lexend",sans-serif;font-weight:700;color:var(--warn);font-size:15px;}
+.rbtn{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:16px;
+  border:none;border-radius:12px;padding:10px 26px;cursor:pointer;
+  background:var(--warn);color:#fff;}
+.rbtn:disabled{background:#C9C4BC;cursor:default;}
+.rbtn:active:not(:disabled){transform:translateY(2px);}
+@media print{.qn{border-color:#BBB;background:#fff;color:#333;}
+  .qn.on::after{color:#333;} .redo,.cknote{display:none;}}
+.it{flex:1;min-width:0;}
+.it .ja{font-size:14.5px;color:#4A4A55;}
+.it .qq{font-size:18px;line-height:2.3;}
+.bl{display:inline-block;min-width:88px;border-bottom:2.5px solid #9AA6B8;margin:0 5px;
+  text-align:center;font-family:"Lexend",sans-serif;font-weight:700;}
+.bl::after{content:attr(data-a);color:transparent;}
+.show .bl::after{color:#D1004B;}
+.bl.long{display:block;width:100%;max-width:450px;min-height:30px;margin:3px 0 0;
+  text-align:left;}
+.show .bl.long::after{padding-left:6px;}
+.bl.ch2{min-width:54px;}
+.ch{font-family:"Lexend",sans-serif;font-weight:600;}
+.why{display:none;font-family:"Zen Maru Gothic",sans-serif;font-size:13.5px;
+  font-weight:500;color:#0E7A54;margin-top:2px;line-height:1.7;}
+.show .why{display:block;}
+.why .en{color:#0E7A54;}
+.abar{display:flex;justify-content:flex-end;gap:10px;margin-top:12px;}
+.abar.all{justify-content:center;margin-top:22px;}
+.abar.all .abtn{font-size:17px;padding:10px 32px;border-radius:12px;}
+.abtn{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15px;
+  border:none;border-radius:10px;padding:7px 20px;cursor:pointer;
+  background:#0E7A54;color:#fff;}
+.abtn.off{background:#B5273F;}
+.abtn:active{transform:translateY(2px);}
+
+/* ---- まとめ ---- */
+.sum{background:#FFFBEA;border:2px solid #F0D27A;border-radius:16px;padding:16px 20px;}
+.sum h2{color:#9A6B06;}
+.sum ul{margin:6px 0 0;padding-left:1.1em;}
+.sum li{margin:7px 0;font-size:16px;}
+
+/* ---- 下 ---- */
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:22px 0 0;font-size:13px;color:var(--sub);}
+.home{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;
+  border-radius:50%;border:2.5px solid #9BC96B;color:#4F8C1F;background:transparent;
+  font-weight:900;font-size:12px;text-decoration:none;flex:none;}
+.spk{font-size:13px;color:#5A7FA8;}
+.en{cursor:pointer;border-radius:4px;}
+.en:hover{background:#EAF1FB;}
+.en.playing{background:#FFE9A8;}
+.opt .en:hover,.opt .en{background:transparent;}
+@media print{.en{cursor:auto;}}
+
+
+/* ---- ゲージ（乾電池）と タイマー ---- */
+.gauge{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:60;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  pointer-events:none;user-select:none;}
+.gauge .cap{width:10px;height:4px;background:#C2185B;border-radius:2px 2px 0 0;}
+.gauge .body{width:21px;height:80px;border:2.5px solid #C2185B;border-radius:5px;
+  background:#fff;padding:2px;display:flex;flex-direction:column-reverse;
+  overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.14);}
+.gauge .fill{width:100%;height:0%;border-radius:2px;
+  background:repeating-linear-gradient(to top,
+    #FF6B8A 0, #FF6B8A 5.4px, #E0447A 5.4px, #E0447A 6.8px);
+  transition:height .3s ease;}
+.gauge .pct{font-family:"Lexend",sans-serif;font-weight:700;font-size:10px;
+  color:#C2185B;line-height:1;}
+.clock{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:10px;}
+.clock .cl{width:36px;height:36px;display:block;}
+.clock .cf{fill:#fff;stroke:var(--key);stroke-width:2.4;}
+.clock .cp{fill:#FFA726;fill-opacity:.78;}
+.clock .ct{stroke:var(--key);stroke-width:1.5;opacity:.55;}
+.clock .ch{stroke:var(--key);stroke-width:2;stroke-linecap:round;}
+.clock .cc{fill:var(--key);}
+.clock .cm{font-family:"Lexend",sans-serif;font-weight:700;font-size:10px;
+  color:var(--key);line-height:1;}
+.clock.over .cf{stroke:var(--warn);} .clock.over .cp{fill:#E8485F;fill-opacity:.7;}
+.clock.over .ct{stroke:var(--warn);} .clock.over .ch{stroke:var(--warn);}
+.clock.over .cc{fill:var(--warn);}  .clock.over .cm{color:var(--warn);}
+@media print{.gauge{display:none;}}
+@media (max-width:560px){
+  .gauge{left:1px;} .gauge .body{width:15px;height:58px;}
+  .gauge .cap{width:8px;} .gauge .pct{font-size:8px;}
+  .clock .cl{width:27px;height:27px;} .clock .cm{font-size:8px;}
+}
+
+@media (max-width:560px){
+  body{font-size:16px;}
+  .card{padding:16px 14px 20px;border-radius:14px;}
+  h1{font-size:24px;}
+  .form{font-size:18px;}
+  .ex .e{font-size:17px;}
+  .it .qq{font-size:16.5px;}
+  .pics{grid-template-columns:repeat(2,1fr);}
+}
+@media print{
+  body{background:#fff;font-size:11pt;padding:0;}
+  .card{break-inside:avoid;box-shadow:none;}
+  .abar,.home,.spk{display:none;}
+  .ans{display:block;}
+}
+.mbtn.m-mid.on{background:#C96A00;border:2px solid #C96A00;color:#fff;}
+a.mbtn.m-ss{background:#FFF0F7;border-color:#FF5CA8;color:#C2185B;}
+.modes{flex-wrap:wrap;}
+table.kind{width:100%;border-collapse:collapse;margin:8px 0;}
+table.kind th,table.kind td{border:1px solid #D9D3E8;padding:5px 6px;font-size:14px;text-align:left;}
+table.kind th{background:#F3EEFE;}
+/* ===== 色：カードごとに1色 ===== */
+mark{background:linear-gradient(transparent 58%,#FFE58A 58%);color:inherit;font-weight:900;}
+.hero{display:flex;gap:12px;align-items:center;background:#3D6FB6;color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:12px;}
+.hero .star{font-size:38px;color:#FFD866;}
+.hero .w{display:block;font-size:23px;font-weight:700;line-height:1.7;color:#fff;}
+.hero small{display:block;font-size:13px;}.hero rt{color:#E3EEFC!important;}
+.S{background:#DCEBFA;color:#1F4E9C;border-radius:6px;padding:0 6px;font-weight:700;}
+.V{background:#FBE0E9;color:#8E2F52;border-radius:6px;padding:0 6px;font-weight:700;}
+.plus{color:#fff;background:#C0392B;border-radius:4px;padding:0 4px;margin-left:2px;}
+.plusL{color:#C0392B;font-weight:900;background:#FFF0C2;border-radius:6px;padding:0 6px;}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;margin-bottom:8px;}
+.note{font-size:15px;margin:0 0 4px;font-weight:700;line-height:2;}
+.sent{border:2px solid #BFE0CF;border-radius:12px;padding:6px 12px;margin:8px 0;background:#fff;}
+.sent .e{font-size:24px;font-weight:700;line-height:2.1;}.sent .j{font-size:14px;color:#55616D;}
+.write{background:#FFF6E3;border:2px solid #E6B45C;border-radius:12px;padding:8px 12px;margin:10px 0;color:#7A5200;font-weight:700;}
+.mini .go{display:inline-block;background:#2E6FBF;color:#fff;border-radius:999px;padding:1px 12px;font-size:14.5px;}
+.q .qh{background:#EEF0FA;border-radius:10px;padding:5px 10px;}
+.box{border-radius:12px;padding:8px 12px;margin:10px 0;border:2px solid;}
+.box h3{margin:0 0 4px;font-size:16px;}.box p{margin:4px 0;font-weight:700;}.box .en{font-size:19px;}
+.b1{border-color:#9AB6E0;background:#F3F8FE}.b2{border-color:#A9D3BD;background:#F2FAF6}.b3{border-color:#E3AFC0;background:#FDF4F7}
+ul.forms{list-style:none;padding:0;margin:4px 0;}
+.sum ul.forms li{display:grid;grid-template-columns:1fr 2em 1fr;align-items:center;border-bottom:1px dashed #E3AFC0;padding:3px 0;margin:0;}
+.forms i{font-style:normal;color:#8A8F99;}.forms b{color:#8E2F52;}
+.com{display:block;width:fit-content;margin:2px 0 4px;background:#FFF0C2;color:#9A2F22;border-radius:8px;padding:1px 10px;
+  font-family:"Zen Maru Gothic",sans-serif;font-size:14.5px;font-weight:900;line-height:1.7;letter-spacing:0;}
+.com b{color:#C0392B;}
+.com.side{display:inline-block;vertical-align:middle;margin:0 0 0 14px;font-size:13.5px;white-space:nowrap;}
+.sent .e:has(.com.side){display:flex;align-items:center;font-size:19px;}
+.sent .e:has(.com.side) .S,.sent .e:has(.com.side) .V{padding:0 3px;}
+.sent .e .com.side{padding:0 5px;margin-left:10px;font-size:12.5px;flex:none;}
+.sum ul.forms li .com{grid-column:1/-1;}
+.hero .com{margin-bottom:8px;}.hero .com b{color:#C0392B;}
+.com.side{display:inline-block;vertical-align:middle;margin:0 0 0 14px;font-size:13.5px;white-space:nowrap;}
+.sent .e:has(.com.side){display:flex;align-items:center;font-size:19px;}
+.sent .e:has(.com.side) .S,.sent .e:has(.com.side) .V{padding:0 3px;}
+.sent .e .com.side{padding:0 5px;margin-left:10px;font-size:12.5px;flex:none;}
+.sum ul.forms li{grid-template-columns:3.2em 1.2em 4.4em 1fr;column-gap:2px;font-size:16px;}
+.sum ul.forms li .en{font-size:16px;}
+.sum ul.forms li .com{grid-column:4;justify-self:start;white-space:nowrap;font-size:12px;padding:0 5px;margin:0 0 0 4px;}
+.row{display:flex!important;align-items:center;flex-wrap:nowrap;column-gap:8px;}
+.row>.en{white-space:nowrap;}
+.row>.com{flex:none;white-space:nowrap;margin:0!important;padding:0 5px!important;font-size:11.5px!important;}
+.sent .e.row{font-size:18px!important;column-gap:0;}
+.sent .e.row .S,.sent .e.row .V{padding:0 3px!important;}
+.sent .e.row>.com{margin-left:8px!important;}
+.hero{padding:10px;gap:6px;}.hero .star{display:none;}.hero>div{flex:1;min-width:0;}
+.hero .row>.en{font-size:17px;font-weight:700;color:#fff;line-height:2.3;}
+.box p.row>.en{font-size:17px;}
+.sent{padding-left:6px;padding-right:4px;}.box{padding-left:8px;padding-right:6px;}
+.sent .e.row{font-size:min(4.4vw,23px)!important;}
+.row>.com{font-size:min(2.85vw,14px)!important;padding:0 4px!important;}
+.hero .row>.en,.box p.row>.en{font-size:min(4.2vw,21px);}
+</style><style id="sp-fit">/* スマホ幅の横はみ出し対策（画面のみ） */
+@media screen and (max-width:640px){
+ table.kind{table-layout:auto;max-width:100%}
+ table.kind th,table.kind td{padding:2px 4px !important;white-space:normal !important;overflow-wrap:break-word;word-break:normal}
+ table.kind td.k,table.kind td.j{width:auto}
+ table.kind th,table.kind td.k{font-size:8.5pt}
+ table.kind td.e{font-size:9pt}
+ table.kind td.j{font-size:8.5pt}
+ table.kind td *{white-space:normal !important;max-width:100%}
+ table.kind svg{margin-right:2px}
+ .ribbon{flex-wrap:wrap}
+ .ribbon *{white-space:normal !important;min-width:0}
+ .copy.sum{flex-wrap:wrap}
+ .copy.sum *{white-space:normal !important;min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .row,.qmain{max-width:100%;min-width:0}
+ .qmain *{max-width:100%;overflow-wrap:break-word}
+ .lines div.gl{max-width:100%;min-width:0}
+ .lines div.gl i{min-width:0 !important}
+}
+</style>
+<style id="theme">
+body.pa{--main:#7A2FD0;--head:#1F4E9C;--soft:#F6F0FF;--line:#CBB0EE;--tipbg:#FFF8E5;--tipline:#EED47A;--tipink:#9A6A00;--exbg:#FFF6FA;--exbar:#FF5CA8;--qbg:#F2F8FF;--qline:#AECBEC;--qink:#2E6FBF;--btn:#0E7A54;--verb:#7A2FD0}
+h1,.sx,.ttl2{color:var(--main)} .ttl2{color:inherit}
+.card{border-color:#E6E3DC} 
+.card h2 .num,.card.sum h2 .num{background:var(--main)!important;color:#fff}
+.card.sum{background:#fff;border:2px solid var(--line)} .card.sum h2,.card.sum li{color:inherit}
+.hero{background:var(--soft);border:2px dashed var(--line);color:inherit}
+.hero .row>.en{color:var(--verb)} .hero small{color:#55616D} .hero rt{color:#7A808A!important}
+mark{background:linear-gradient(transparent 60%,#FFEFA8 60%)}
+.S,.V{background:none;color:inherit} .V{color:var(--verb)}
+.legend .S,.legend .V{background:var(--soft);border:1px solid var(--line)}
+.plus{background:#C0392B;color:#fff} .plusL{background:none;color:#C0392B}
+.sent{border:0;border-left:5px solid var(--exbar);border-radius:8px;background:var(--exbg)}
+.tip{background:var(--tipbg);border-color:var(--tipline)} .tip b:first-child{color:var(--tipink)}
+.write{background:var(--tipbg);border-color:var(--tipline);color:var(--tipink)}
+.com{background:#FFF3C4!important;color:#333!important} .com b{color:#C0392B!important}
+.mini{background:var(--qbg);border-color:var(--qline)} .mini .mh{color:var(--qink)} .mini .mh .dot{background:var(--qink)}
+.mini .go{background:var(--qink)}
+.opt{background:#EEF6FF;border-color:#AECBEC}
+.opt.sel{background:#E7F6EF;border-color:#0E7A54} .opt.sel.miss{background:#FFF1F3;border-color:var(--warn)}
+.q .qh{background:none;padding-left:0;color:var(--head)} .q .qh .n2{background:var(--head)}
+.abtn{background:var(--btn);border-color:var(--btn);box-shadow:none}
+.abtn.off{background:#6B7480;border-color:#6B7480}
+.box,.b1,.b2,.b3{background:#fff;border:1px solid var(--line)} .box h3{color:var(--main)}
+.forms b,.sum ul.forms li b.en{color:var(--verb)} .sum ul.forms li{border-bottom-color:var(--line)}
+table.kind th{background:var(--soft)} table.kind th,table.kind td{border-color:var(--line)}
+.modes a.mbtn,.modes .mbtn{background:#fff!important;border-color:#CDD2D8!important;color:#55616D!important}
+.modes .mbtn.on{background:var(--main)!important;border-color:var(--main)!important;color:#fff!important}
+body.pa .card.sum{background:#FFF9E8;border-color:#EED47A} body.pa .card.sum h2 .num{background:#C88A16!important}
+</style>
+<style id="v2">
+.plus,.plusL{color:inherit!important;background:none!important;border:0;border-radius:0;padding:0!important;margin:0!important;font-weight:inherit;
+  text-decoration:underline;text-decoration-color:#FF5CA8;text-decoration-thickness:6px;text-underline-offset:4px;text-decoration-skip-ink:none;}
+.modes{flex-wrap:wrap;justify-content:center;}
+</style>
+<style>
+.p3{border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px 10px;margin:12px 0;}
+.p3 h3{margin:0 0 6px;font-size:16px;color:var(--main);line-height:1.6;}
+.p3 h3 small{display:block;font-size:12px;color:#55616D;font-weight:500;}
+.p3 table{width:100%;border-collapse:collapse;}
+.p3 td{border:1px solid var(--line);padding:4px 6px;font-size:13.5px;line-height:1.7;}
+.p3 td:first-child{white-space:nowrap;font-weight:700;}
+.p3 td .en{font-size:15px;}
+.p3 tr.hit td{background:#FFF3C4;font-weight:900;}
+.p3 p{margin:6px 0 0;font-size:14.5px;line-height:2;}
+.p3 p.p3n{font-size:13px;color:#55616D;}
+</style>
+<style>
+.mini .mh{display:flex!important;align-items:center;flex-wrap:nowrap;gap:6px;white-space:nowrap;}
+.mini .mh .qm{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;flex:none;
+  background:var(--qink);color:#fff;font-size:28px;font-weight:900;line-height:1;}
+.mini .mh .go{margin:0;font-size:min(3.3vw,14px)!important;padding:1px 7px!important;color:#fff;white-space:nowrap;}
+@media (max-width:380px){.mini{padding-left:10px;padding-right:8px}.mini .mh{gap:4px;font-size:13px}.mini .mh .qm{width:32px;height:32px;font-size:23px}}
+</style>
+<style>
+.p3wrap{margin:10px 0 14px;}
+.p3btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;cursor:pointer;
+  font:900 16px "Zen Maru Gothic",sans-serif;color:#1F4E9C;background:#EEF6FF;border:2px solid #AECBEC;border-radius:999px;padding:9px 16px;}
+.p3btn small{font-size:12px;white-space:nowrap;}
+.p3btn[aria-expanded="true"]{background:var(--main);border-color:var(--main);color:#fff;}
+.p3body[hidden]{display:none;}
+.p3body .p3{margin:8px 0 0;}
+</style>
+<style>
+.grp{display:grid;grid-template-columns:auto auto 1fr;align-items:center;column-gap:3px;border-bottom:1px dashed var(--line);padding:6px 0;}
+.grp:last-child{border-bottom:0;}
+.grp .lb{width:9.6em;font-size:min(2.9vw,13px);font-weight:900;line-height:1.6;white-space:nowrap;}
+.grp .lb i{font-style:normal;color:var(--main);margin-right:2px;}
+.grp>.ar{color:#8A8F99;font-size:13px;}
+.grp .ws{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:min(2.6vw,18px);}
+.grp .wd{display:flex;flex-direction:column;align-items:center;white-space:nowrap;}
+.box .grp .wd .en.from,.box .grp .wd .en.from *{color:inherit;font-weight:400!important;}
+.grp .wd .dn{color:#8A8F99;font-size:13px;font-weight:900;line-height:1.2;}
+.box .grp .wd .en,.box .grp .ws>.en{font-size:min(3.5vw,18px);font-weight:700;color:var(--verb);line-height:2;}
+.box .grp .ws>.en.from{color:inherit;}
+</style>
+<style>
+.modebar{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.modebar .modes{display:flex;flex-wrap:nowrap;justify-content:flex-start!important;gap:6px;margin-left:0!important;margin-right:0!important;min-width:0;}
+.modebar .mbtn{white-space:nowrap;}
+.ctbtn{flex:none;margin-left:auto;line-height:1.3;white-space:nowrap;}
+.ctbtn .ctbr{display:none;}
+@media screen and (max-width:560px){
+  .modebar{gap:4px;}
+  .modebar .modes{gap:3px!important;}
+  .modebar .modes .mbtn{padding-left:6px!important;padding-right:6px!important;font-size:11.5px!important;}
+  .modebar .ctbtn{font-size:9.5px;padding:2px 6px;border-radius:10px;}
+  .ctbtn .ctbr{display:inline;}
+}
+@media screen and (max-width:374px){.modebar .modes .mbtn{padding-left:4px!important;padding-right:4px!important;font-size:10.5px!important;}}
+@media screen and (max-width:340px){.modebar{gap:2px;}.modebar .modes{gap:2px!important;}.modebar .modes .mbtn{padding-left:3px!important;padding-right:3px!important;font-size:9.5px!important;border-width:1.5px!important;}.modebar .ctbtn{font-size:8px;padding:2px 3px;}}
+.ctbtn{font:700 12px "Zen Maru Gothic",sans-serif;color:#1F4E9C;background:#EEF6FF;border:1.5px solid #AECBEC;border-radius:999px;padding:3px 11px;cursor:pointer;}
+#ctest{display:none;}
+body.ct-open{overflow:hidden;}
+body.ct-open #ctest{display:block;position:fixed;inset:0;z-index:999;background:#6B7480;overflow:auto;}
+.ct-tools{position:sticky;top:0;z-index:2;display:flex;gap:10px;justify-content:center;padding:8px;background:#fff;border-bottom:1px solid #CBD0D6;}
+.ct-tools button{font:700 14px "Zen Maru Gothic",sans-serif;border-radius:999px;padding:6px 18px;cursor:pointer;border:2px solid #AECBEC;background:#EEF6FF;color:#1F4E9C;}
+.ct-sheet{box-sizing:border-box;width:186mm;height:270mm;margin:10px auto;background:#fff;color:#111;padding:0;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;font-family:"Zen Kaku Gothic New","Zen Maru Gothic",sans-serif;text-align:left;line-height:1.5;}
+.ct-sheet .en{font-family:"Lexend",sans-serif;}
+.ct-sheet header{display:flex;align-items:flex-end;justify-content:space-between;gap:5mm;border-bottom:2px solid #111;padding-bottom:2mm;text-align:left;}
+.ct-sheet header h1{font-size:15pt;margin:0;color:#111;text-align:left;line-height:1.4;}
+.ct-sheet header p{font-size:9pt;margin:0;}
+.ct-name{font-size:10pt;white-space:nowrap;}.ct-name i{display:inline-block;width:42mm;border-bottom:1px solid #111;margin-left:2mm;}
+.ct-score{font-size:10pt;white-space:nowrap;border:1.5px solid #111;padding:2mm 3mm;}.ct-score i{display:inline-block;width:14mm;}
+.ct-sheet h2{display:flex;align-items:baseline;gap:2mm;font-size:10.5pt;margin:0 0 1.5mm;color:#111;border-bottom:1px solid #999;padding:0 0 .5mm;}
+.ct-sheet h2 span{margin-left:auto;font-size:8.5pt;font-weight:500;white-space:nowrap;}
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm;row-gap:2mm;}
+.ct-q{display:flex;align-items:baseline;gap:2mm;font-size:10.5pt;}.ct-q>em{font-style:normal;flex:none;width:6mm;}.ct-q>div{flex:1;min-width:0;}
+.ct-two{display:flex;flex-direction:column;font-size:11pt;line-height:1.7;}
+.ct-fill{display:flex;justify-content:space-between;align-items:baseline;gap:3mm;line-height:2.3;}
+.ct-fill .en{font-size:11.5pt;white-space:nowrap;width:104mm;}
+.ct-fill small{font-size:9.5pt;}
+.ct-line{height:8.5mm;border-bottom:1px solid #555;}
+.ct-as{justify-content:flex-start;gap:5mm;}
+.ct-as table{width:100%;border-collapse:collapse;}
+.ct-as td{border:1px solid #999;padding:1.6mm 2mm;font-size:10pt;vertical-align:middle;}
+.ct-as td.ct-no{width:9mm;text-align:center;}.ct-as td.ct-an{width:76mm;font-weight:700;font-size:11pt;}
+@media screen{.ct-sheet{padding:8mm;width:202mm;height:286mm;zoom:var(--ctz,1);box-shadow:0 2px 10px rgba(0,0,0,.3);}}
+@media print{
+  .ctbtn{display:none!important;}
+  html body.ct-open{overflow:visible;margin:0!important;padding:0!important;background:#fff!important;}
+  body.ct-open>*:not(#ctest){display:none!important;}
+  body.ct-open #ctest{position:static;background:#fff;overflow:visible;}
+  .ct-tools{display:none!important;}
+  .ct-sheet{margin:0 auto;box-shadow:none;break-inside:avoid;}
+  .ct-qs{break-after:page;}
+}
+</style><style>#ctest .ct-sheet,#ctest .ct-sheet *{font-weight:400!important}</style>
+</head><body class="pa">
+<div class="gauge">
+  <div class="cap"></div>
+  <div class="body"><div class="fill" id="gfill"></div></div>
+  <div class="pct" id="gpct">0%</div>
+  <div class="clock" id="clock">
+    <svg class="cl" viewBox="0 0 40 40">
+      <circle class="cf" cx="20" cy="20" r="17"/>
+      <path class="cp" id="cpie" d=""/>
+      <g class="ct">
+        <line x1="20" y1="4.4" x2="20" y2="7.4"/><line x1="35.6" y1="20" x2="32.6" y2="20"/>
+        <line x1="20" y1="35.6" x2="20" y2="32.6"/><line x1="4.4" y1="20" x2="7.4" y2="20"/>
+      </g>
+      <line class="ch" id="chand" x1="20" y1="20" x2="20" y2="6.5"/>
+      <circle class="cc" cx="20" cy="20" r="2.1"/>
+    </svg>
+    <div class="cm" id="cmin">0分</div>
+  </div>
+</div>
+<div class="wrap">
+<header>
+  <div class="modebar"><div class="modes">
+    <a class="mbtn m-base" href="u6-1.html">くわしく</a>
+    <a class="mbtn m-sim" href="u6-1.html?m=futsu">ふつう</a>
+    <span class="mbtn m-mid on">シンプル</span>
+    <a class="mbtn m-ss" href="u6-1-ss.html">超シンプル</a>
+  </div><button type="button" class="ctbtn" onclick="openTest()">チェックテスト<br class="ctbr">作成</button></div>
+  <h1>彼は サッカーを します<small>Unit 6-1　教科書 p.86〜87</small></h1>
+</header>
+<section class="card c1"><h2><span class="num">1</span><span class="ttl2">今日の文法テーマ！</span><button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h2>
+<div class="hero"><span class="star">★</span><div><span class="row"><span class="en"><ruby>He<rt>ヒー</rt></ruby> <ruby>play<b class="plus">s</b><rt>プレイズ</rt></ruby> <ruby>soccer<rt>サッカー</rt></ruby>.</span><span class="com">← play に <b>s</b> をつける！</span></span><span class="row"><span class="en"><ruby>She<rt>シー</rt></ruby> <ruby>like<b class="plus">s</b><rt>ライクス</rt></ruby> <ruby>music<rt>ミューズィック</rt></ruby>.</span><span class="com">← like に <b>s</b> をつける！</span></span><small>彼は サッカーを します ／ 彼女は 音楽が 好きです</small></div></div>
+<p class="big">「<mark>彼は サッカーを します</mark>」のように、<mark>自分でも相手でもない人</mark>がすることを言う文です。</p>
+<p class="big">主語が <span class="en"><ruby>he<rt>ヒー</rt></ruby></span>・<span class="en"><ruby>she<rt>シー</rt></ruby></span> などのとき、<mark>動詞のうしろに <span class="en sx">s</span></mark> がつきます。</p>
+<div class="mini"><div class="mh"><span class="qm">？</span>ミニクイズ<span class="go">正しいほうをクリック！！</span></div><div class="mq"><span style="font-size:14px;font-weight:500;color:#6E6E7C">彼は サッカーを します。</span></div><div class="mo"><button class="opt" onclick="pick(this,0)"><span class="en"><ruby>He<rt>ヒー</rt></ruby> <ruby>play<rt>プレイ</rt></ruby> <ruby>soccer<rt>サッカー</rt></ruby>.</span></button><button class="opt" onclick="pick(this,1)"><span class="en"><ruby>He<rt>ヒー</rt></ruby> <ruby>plays<rt>プレイズ</rt></ruby> <ruby>soccer<rt>サッカー</rt></ruby>.</span></button></div><div class="fb y">そう！　主語が <span class="en"><ruby>he<rt>ヒー</rt></ruby></span> なので <b><span class="en sx">s</span> が必要</b>。</div><div class="fb n">おしい。主語が <span class="en"><ruby>he<rt>ヒー</rt></ruby></span> なので <b><span class="en sx">s</span> が必要</b>。</div></div>
+</section>
+
+<section class="card c2"><h2><span class="num">2</span><span class="ttl2">基本の文を覚えよう！</span><button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h2>
+<div class="legend"><span class="S">だれが</span><span class="V">どうする（動詞）</span></div>
+<p class="note"><b class="plus">s</b> は、<span class="S">He・She・人の名前（1人）</span> のとき 動詞につける <b>s</b> です。</p>
+<div class="sent"><div class="e row"><span class="en"><span class="S"><ruby>I<rt>アイ</rt></ruby></span> <span class="V"><ruby>play<rt>プレイ</rt></ruby></span> <ruby>soccer<rt>サッカー</rt></ruby>.</span><span class="com">← I は そのまま！</span></div><div class="j">わたしは サッカーを します。</div></div>
+<div class="sent"><div class="e row"><span class="en"><span class="S"><ruby>He<rt>ヒー</rt></ruby></span> <span class="V"><ruby>play<b class="plus">s</b><rt>プレイズ</rt></ruby></span> <ruby>soccer<rt>サッカー</rt></ruby>.</span><span class="com">← play に <b>s</b> をつける！</span></div><div class="j">彼は サッカーを します。</div></div>
+<div class="sent"><div class="e row"><span class="en"><span class="S"><ruby>She<rt>シー</rt></ruby></span> <span class="V"><ruby>like<b class="plus">s</b><rt>ライクス</rt></ruby></span> <ruby>music<rt>ミューズィック</rt></ruby>.</span><span class="com">← like に <b>s</b> をつける！</span></div><div class="j">彼女は 音楽が 好きです。</div></div>
+<div class="tip"><b>ポイント</b>　<span class="en"><ruby>I<rt>アイ</rt></ruby> <ruby>play<rt>プレイ</rt></ruby></span> → <span class="en"><ruby>He<rt>ヒー</rt></ruby> <ruby>plays<rt>プレイズ</rt></ruby></span>。主語が変わると<mark>動詞の形も変わります</mark>。</div>
+<div class="write">✏️ 基本の文を <b>3回 音読</b>して、<b>3回ずつ 書き写そう</b></div>
+<div class="mini"><div class="mh"><span class="qm">？</span>ミニクイズ<span class="go">正しいほうをクリック！！</span></div><div class="mq"><span style="font-size:14px;font-weight:500;color:#6E6E7C">彼は 犬を 飼って います。</span></div><div class="mo"><button class="opt" onclick="pick(this,1)"><span class="en"><ruby>He<rt>ヒー</rt></ruby> <ruby>has<rt>ハズ</rt></ruby> <ruby>a<rt>ア</rt></ruby> <ruby>dog<rt>ドッグ</rt></ruby>.</span></button><button class="opt" onclick="pick(this,0)"><span class="en"><ruby>He<rt>ヒー</rt></ruby> haves <ruby>a<rt>ア</rt></ruby> <ruby>dog<rt>ドッグ</rt></ruby>.</span></button></div><div class="fb y">そう！　<span class="en"><ruby>have<rt>ハヴ</rt></ruby></span> は特別で <b><span class="en"><ruby>has<rt>ハズ</rt></ruby></span></b> に変わります。</div><div class="fb n">おしい。<span class="en"><ruby>have<rt>ハヴ</rt></ruby></span> は特別で <b><span class="en"><ruby>has<rt>ハズ</rt></ruby></span></b> に変わります。</div></div>
+</section>
+
+<section class="card c3"><h2><span class="num">3</span><span class="ttl2">★ plays の s がつくのは この3つのときだけ</span><button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h2>
+<p class="big">ここが今回のヤマです。<br>　<span class="en sx">s</span> をつけるかどうかは、<b>主語だけ</b>で決まります。</p>
+<p class="big">おぼえ方は<b>「わたしとあなた以外の<u>1人</u>は <span class="en sx">s</span>」</b>。<br>　これだけです。<br>　4-1 で習った「わたしは <span class="en"><ruby>am<rt>アム</rt></ruby></span>、あなたは <span class="en"><ruby>are<rt>アー</rt></ruby></span>、ほかの1人は <span class="en"><ruby>is<rt>イズ</rt></ruby></span>」と同じ分け方です。</p>
+<div class="p3wrap"><button type="button" class="p3btn" aria-expanded="false" onclick="toggleP3(this)"><span>三人称単数って 何？</span><small>▼ ひらく</small></button><div class="p3body" hidden><div class="p3"><h3><small>さんにんしょう たんすう</small></h3>
+<table><tbody>
+<tr><td>一人称</td><td>わたし</td><td><span class="en"><ruby>I<rt>アイ</rt></ruby></span></td></tr>
+<tr><td>二人称</td><td>あなた</td><td><span class="en"><ruby>you<rt>ユー</rt></ruby></span></td></tr>
+<tr class="hit"><td>三人称単数</td><td>彼・彼女<br>それ・マイク</td><td><span class="en"><ruby>he<rt>ヒー</rt></ruby></span>・<span class="en"><ruby>she<rt>シー</rt></ruby></span><br><span class="en"><ruby>it<rt>イット</rt></ruby></span>・<span class="en"><ruby>Mike<rt>マイク</rt></ruby></span></td></tr>
+</tbody></table>
+<p><b>わたし・あなた 以外の、1人（1つ）</b> のことです。単数＝1つ。</p>
+<p>→ <b>三人称単数</b> の ふだんの ことを 言うとき、動詞に <b class="plus">s</b> を つけます。これが「<b>三単現の s</b>」です（現＝現在）。</p>
+<p class="p3n">ポイント：2人以上（<span class="en"><ruby>they<rt>ゼイ</rt></ruby></span>＝彼ら）は、三人称単数では ありません。</p></div>
+</div></div>
+<table class="kind kw"><thead><tr><th>主語</th><th>動詞</th><th>れい文</th></tr></thead><tbody><tr><td class="k"><span class="en"><ruby>I<rt>アイ</rt></ruby></span>（わたし）</td><td class="k">そのまま</td><td class="e">I <u>play</u> soccer.</td></tr><tr><td class="k"><span class="en"><ruby>you<rt>ユー</rt></ruby></span>（あなた）</td><td class="k">そのまま</td><td class="e">You <u>play</u> soccer.</td></tr><tr><td class="k"><span class="en"><ruby>he<rt>ヒー</rt></ruby></span>（彼）</td><td class="k">s をつける</td><td class="e">He <u>plays</u> soccer.</td></tr><tr><td class="k"><span class="en"><ruby>she<rt>シー</rt></ruby></span>（彼女）</td><td class="k">s をつける</td><td class="e">She <u>plays</u> soccer.</td></tr><tr><td class="k"><span class="en"><ruby>Mike<rt>マイク</rt></ruby></span>（マイク）</td><td class="k">s をつける</td><td class="e">Mike <u>plays</u> soccer.</td></tr></tbody></table>
+<div class="mini"><div class="mh"><span class="qm">？</span>ミニクイズ<span class="go">正しいほうをクリック！！</span></div><div class="mq"><span style="font-size:14px;font-weight:500;color:#6E6E7C">彼は 数学を 勉強します。</span></div><div class="mo"><button class="opt" onclick="pick(this,1)"><span class="en"><ruby>He<rt>ヒー</rt></ruby> <ruby>studies<rt>スタディーズ</rt></ruby> <ruby>math<rt>マス</rt></ruby>.</span></button><button class="opt" onclick="pick(this,0)"><span class="en"><ruby>He<rt>ヒー</rt></ruby> studys <ruby>math<rt>マス</rt></ruby>.</span></button></div><div class="fb y">そう！　<span class="en"><ruby>study<rt>スタディ</rt></ruby></span> は <b><span class="en"><ruby>studies<rt>スタディーズ</rt></ruby></span></b> になります。</div><div class="fb n">おしい。<span class="en"><ruby>study<rt>スタディ</rt></ruby></span> は <b><span class="en"><ruby>studies<rt>スタディーズ</rt></ruby></span></b> になります。</div></div>
+</section>
+
+<section class="card c4"><h2><span class="num">4</span><span class="ttl2">テストによく出ることば</span><button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h2>
+<p class="big"><span class="en"><ruby>he<rt>ヒー</rt></ruby></span>・<span class="en"><ruby>she<rt>シー</rt></ruby></span> の文の形を、<mark>1つずつ まるごと</mark> 覚えよう。</p>
+<table class="kind kw"><thead><tr><th>もとの形 → he・she の形</th><th>意味</th><th>れい</th></tr></thead><tbody><tr><td class="e"><span class="en"><ruby>play<rt>プレイ</rt></ruby></span> → <b class="en V"><ruby>plays<rt>プレイズ</rt></ruby></b></td><td class="k">します</td><td class="e">He <u>plays</u> soccer.</td></tr><tr><td class="e"><span class="en"><ruby>have<rt>ハヴ</rt></ruby></span> → <b class="en V"><ruby>has<rt>ハズ</rt></ruby></b></td><td class="k">飼っています</td><td class="e">He <u>has</u> a dog.</td></tr><tr><td class="e"><span class="en"><ruby>study<rt>スタディ</rt></ruby></span> → <b class="en V"><ruby>studies<rt>スタディーズ</rt></ruby></b></td><td class="k">勉強します</td><td class="e">He <u>studies</u> math.</td></tr><tr><td class="e"><span class="en"><ruby>watch<rt>ウォッチ</rt></ruby></span> → <b class="en V"><ruby>watches<rt>ウォッチズ</rt></ruby></b></td><td class="k">見ます</td><td class="e">He <u>watches</u> TV.</td></tr><tr><td class="e"><span class="en"><ruby>go<rt>ゴウ</rt></ruby></span> → <b class="en V"><ruby>goes<rt>ゴウズ</rt></ruby></b></td><td class="k">行きます</td><td class="e">He <u>goes</u> to school.</td></tr></tbody></table>
+<div class="mini"><div class="mh"><span class="qm">？</span>ミニクイズ<span class="go">正しいほうをクリック！！</span></div><div class="mq"><span style="font-size:14px;font-weight:500;color:#6E6E7C">彼は テレビを 見ます。</span></div><div class="mo"><button class="opt" onclick="pick(this,0)"><span class="en"><ruby>He<rt>ヒー</rt></ruby> watchs <ruby>TV<rt>ティーヴィー</rt></ruby>.</span></button><button class="opt" onclick="pick(this,1)"><span class="en"><ruby>He<rt>ヒー</rt></ruby> <ruby>watches<rt>ウォッチズ</rt></ruby> <ruby>TV<rt>ティーヴィー</rt></ruby>.</span></button></div><div class="fb y">そう！　<span class="en"><ruby>watch<rt>ウォッチ</rt></ruby></span> は <b><span class="en"><ruby>watches<rt>ウォッチズ</rt></ruby></span></b> になります。</div><div class="fb n">おしい。<span class="en"><ruby>watch<rt>ウォッチ</rt></ruby></span> は <b><span class="en"><ruby>watches<rt>ウォッチズ</rt></ruby></span></b> になります。</div></div>
+</section>
+
+<section class="card prac c5"><h2><span class="num">5</span><span class="ttl2">やって みよう</span><button class="ksm" onclick="toggleKanaBlock(this)">カタカナ</button></h2>
+<p class="big">ぜんぶで <b>21もん</b>。できなくても だいじょうぶ。<b>答えを見てから、もう一度</b> やれば それで よいです。</p>
+<div class="cknote"><i></i><span>まちがえた問題は、左の <b>番号</b> を押すと ✓ が つきます。</span></div>
+<div class="q"><div class="qh"><span class="n2">1</span>まちがいを 直そう</div>
+<p class="qs">正しい文を ノートに書こう。（3問）</p>
+<ol class="items">
+<li><button class="qn" onclick="mark(this)">1</button><div class="it"><div class="ja">彼は サッカーを します。</div><div class="qq">✕ <span class="en"><ruby>He<rt>ヒー</rt></ruby> <ruby>play<rt>プレイ</rt></ruby> <ruby>soccer<rt>サッカー</rt></ruby>.</span><span class="bl long" data-a="He plays soccer."></span></div><div class="why">主語が he なので <b>s</b> が必要。</div></div></li>
+<li><button class="qn" onclick="mark(this)">2</button><div class="it"><div class="ja">彼は サッカーを します。</div><div class="qq">✕ <span class="en"><ruby>He<rt>ヒー</rt></ruby> <ruby>is<rt>イズ</rt></ruby> <ruby>play<rt>プレイ</rt></ruby> <ruby>soccer<rt>サッカー</rt></ruby>.</span><span class="bl long" data-a="He plays soccer."></span></div><div class="why">動詞は1つ。<b>is を取って</b> plays。</div></div></li>
+<li><button class="qn" onclick="mark(this)">3</button><div class="it"><div class="ja">彼は 犬を 飼っています。</div><div class="qq">✕ <span class="en"><ruby>He<rt>ヒー</rt></ruby> haves <ruby>a<rt>ア</rt></ruby> <ruby>dog<rt>ドッグ</rt></ruby>.</span><span class="bl long" data-a="He has a dog."></span></div><div class="why">have は <b>has</b> に変わる。</div></div></li>
+</ol>
+<div class="abar"><button class="abtn" onclick="toggleAns(this)">答えを見る</button></div>
+</div>
+<div class="q"><div class="qh"><span class="n2">2</span>（　）に 1つ 入れよう</div>
+<p class="qs">上の カード を 見ながらで かまいません。（8問）</p>
+<ol class="items">
+<li><button class="qn" onclick="mark(this)">1</button><div class="it"><div class="ja">彼はサッカーをします。</div><div class="qq"><span class="en">He<span class="bl " data-a="plays"></span>soccer.</span></div><div class="why">主語が <span class="en"><ruby>he<rt>ヒー</rt></ruby></span> なので <b><span class="en"><ruby>plays<rt>プレイズ</rt></ruby></span></b>。</div></div></li>
+<li><button class="qn" onclick="mark(this)">2</button><div class="it"><div class="ja">わたしはサッカーをします。</div><div class="qq"><span class="en">I<span class="bl " data-a="play"></span>soccer.</span></div><div class="why">主語が <span class="en"><ruby>I<rt>アイ</rt></ruby></span> なので <b>そのまま</b>。1番とくらべよう。</div></div></li>
+<li><button class="qn" onclick="mark(this)">3</button><div class="it"><div class="ja">彼女は音楽が好きです。</div><div class="qq"><span class="en">She<span class="bl " data-a="likes"></span>music.</span></div><div class="why"><span class="en"><ruby>she<rt>シー</rt></ruby></span> なので <b><span class="en"><ruby>likes<rt>ライクス</rt></ruby></span></b>。</div></div></li>
+<li><button class="qn" onclick="mark(this)">4</button><div class="it"><div class="ja">マイクは犬を飼っています。</div><div class="qq"><span class="en">Mike<span class="bl " data-a="has"></span>a dog.</span></div><div class="why">人の名前も <span class="en sx">s</span> の仲間。<span class="en"><ruby>have<rt>ハヴ</rt></ruby></span> は <b><span class="en"><ruby>has<rt>ハズ</rt></ruby></span></b>。</div></div></li>
+<li><button class="qn" onclick="mark(this)">5</button><div class="it"><div class="ja">彼女は数学を勉強します。</div><div class="qq"><span class="en">She<span class="bl " data-a="studies"></span>math.</span></div><div class="why"><span class="en"><ruby>study<rt>スタディ</rt></ruby></span> は <b><span class="en"><ruby>studies<rt>スタディーズ</rt></ruby></span></b>。まるごと覚えよう。</div></div></li>
+<li><button class="qn" onclick="mark(this)">6</button><div class="it"><div class="ja">彼はテレビを見ます。</div><div class="qq"><span class="en">He<span class="bl " data-a="watches"></span>TV.</span></div><div class="why"><span class="en"><ruby>watch<rt>ウォッチ</rt></ruby></span> は <b><span class="en"><ruby>watches<rt>ウォッチズ</rt></ruby></span></b>。まるごと覚えよう。</div></div></li>
+<li><button class="qn" onclick="mark(this)">7</button><div class="it"><div class="ja">彼は学校へ行きます。</div><div class="qq"><span class="en">He<span class="bl " data-a="goes"></span>to school.</span></div><div class="why"><span class="en"><ruby>go<rt>ゴウ</rt></ruby></span> は <b><span class="en"><ruby>goes<rt>ゴウズ</rt></ruby></span></b>。まるごと覚えよう。</div></div></li>
+<li><button class="qn" onclick="mark(this)">8</button><div class="it"><div class="ja">あなたは音楽が好きです。</div><div class="qq"><span class="en">You<span class="bl " data-a="like"></span>music.</span></div><div class="why"><span class="en"><ruby>you<rt>ユー</rt></ruby></span> なので <b>そのまま</b>。3番とくらべよう。</div></div></li>
+</ol>
+<div class="abar"><button class="abtn" onclick="toggleAns(this)">答えを見る</button></div>
+</div>
+<div class="q"><div class="qh"><span class="n2">3</span>ならべて 文に しよう</div>
+<p class="qs">さいごに <b>.</b> を つけよう。（5問）</p>
+<ol class="items">
+<li><button class="qn" onclick="mark(this)">1</button><div class="it"><div class="ja">彼はサッカーをします。</div><div class="qq"><span class="en">（ <ruby>soccer<rt>サッカー</rt></ruby> / <ruby>plays<rt>プレイズ</rt></ruby> / <ruby>He<rt>ヒー</rt></ruby> ）</span><span class="bl long" data-a="He plays soccer."></span></div></div></li>
+<li><button class="qn" onclick="mark(this)">2</button><div class="it"><div class="ja">彼女は音楽が好きです。</div><div class="qq"><span class="en">（ <ruby>music<rt>ミューズィック</rt></ruby> / <ruby>She<rt>シー</rt></ruby> / <ruby>likes<rt>ライクス</rt></ruby> ）</span><span class="bl long" data-a="She likes music."></span></div></div></li>
+<li><button class="qn" onclick="mark(this)">3</button><div class="it"><div class="ja">わたしはサッカーをします。</div><div class="qq"><span class="en">（ <ruby>soccer<rt>サッカー</rt></ruby> / <ruby>play<rt>プレイ</rt></ruby> / <ruby>I<rt>アイ</rt></ruby> ）</span><span class="bl long" data-a="I play soccer."></span></div></div></li>
+<li><button class="qn" onclick="mark(this)">4</button><div class="it"><div class="ja">マイクは犬を飼っています。</div><div class="qq"><span class="en">（ <ruby>has<rt>ハズ</rt></ruby> / <ruby>a<rt>ア</rt></ruby> <ruby>dog<rt>ドッグ</rt></ruby> / <ruby>Mike<rt>マイク</rt></ruby> ）</span><span class="bl long" data-a="Mike has a dog."></span></div></div></li>
+<li><button class="qn" onclick="mark(this)">5</button><div class="it"><div class="ja">彼女は数学を勉強します。</div><div class="qq"><span class="en">（ <ruby>math<rt>マス</rt></ruby> / <ruby>studies<rt>スタディーズ</rt></ruby> / <ruby>She<rt>シー</rt></ruby> ）</span><span class="bl long" data-a="She studies math."></span></div></div></li>
+</ol>
+<div class="abar"><button class="abtn" onclick="toggleAns(this)">答えを見る</button></div>
+</div>
+<div class="q"><div class="qh"><span class="n2">4</span>日本語を 英語に しよう</div>
+<p class="qs">書けなかったら、上の カードを 見てもよい。（5問）</p>
+<ol class="items">
+<li><button class="qn" onclick="mark(this)">1</button><div class="it"><div class="ja">彼はサッカーをします。</div><div class="qq"><span class="bl long" data-a="He plays soccer."></span></div></div></li>
+<li><button class="qn" onclick="mark(this)">2</button><div class="it"><div class="ja">彼女は音楽が好きです。</div><div class="qq"><span class="bl long" data-a="She likes music."></span></div></div></li>
+<li><button class="qn" onclick="mark(this)">3</button><div class="it"><div class="ja">マイクは犬を飼っています。</div><div class="qq"><span class="bl long" data-a="Mike has a dog."></span></div></div></li>
+<li><button class="qn" onclick="mark(this)">4</button><div class="it"><div class="ja">彼女は数学を勉強します。</div><div class="qq"><span class="bl long" data-a="She studies math."></span></div></div></li>
+<li><button class="qn" onclick="mark(this)">5</button><div class="it"><div class="ja">わたしはサッカーをします。</div><div class="qq"><span class="bl long" data-a="I play soccer."></span></div></div></li>
+</ol>
+<div class="abar"><button class="abtn" onclick="toggleAns(this)">答えを見る</button></div>
+</div>
+<div class="abar all"><button class="abtn" onclick="allAns(this)">全体の答えを見る</button></div>
+<div class="redo"><span class="msg" id="rdnote">✓ を つけてから 押そう</span><span class="cnt" id="rdn">0問</span><button class="rbtn" id="rdbtn" onclick="redo(this)" disabled>まちがえた問題を 解き直す</button></div>
+</section>
+
+<section class="card sum c6"><h2><span class="num">★</span><span class="ttl2">今日のまとめ</span></h2>
+<div class="box b1"><h3>① s をつける</h3><p><span class="S">He・She・人の名前（1人）</span> → 動詞に <b class="plusL">s</b></p><p class="row"><span class="en">He play<b class="plus">s</b> soccer.</span><span class="com">← play に <b>s</b> をつける！</span></p><p class="row"><span class="en">She like<b class="plus">s</b> music.</span><span class="com">← like に <b>s</b> をつける！</span></p></div>
+<div class="box b2"><h3>② そのまま</h3><p><span class="S">I・You</span> → そのまま</p><p class="row"><span class="en">I play soccer.</span><span class="com">← I は そのまま！</span></p></div>
+<div class="box b3"><h3>③ 形に 気をつける ことば</h3><div class="groups"><div class="grp"><span class="lb"><i>◆</i>そのまま <b>s</b> つける</span><span class="ar">→</span><span class="ws"><span class="wd"><span class="en from"><ruby>play<rt>プレイ</rt></ruby></span><span class="dn">↓</span><span class="en"><ruby>play<b class="plus">s</b><rt>プレイズ</rt></ruby></span></span><span class="wd"><span class="en from"><ruby>like<rt>ライク</rt></ruby></span><span class="dn">↓</span><span class="en"><ruby>like<b class="plus">s</b><rt>ライクス</rt></ruby></span></span></span></div><div class="grp"><span class="lb"><i>◆</i><b>es</b> を つける</span><span class="ar">→</span><span class="ws"><span class="wd"><span class="en from"><ruby>wash<rt>ウォッシュ</rt></ruby></span><span class="dn">↓</span><span class="en"><ruby>wash<b class="plus">es</b><rt>ウォッシズ</rt></ruby></span></span><span class="wd"><span class="en from"><ruby>watch<rt>ウォッチ</rt></ruby></span><span class="dn">↓</span><span class="en"><ruby>watch<b class="plus">es</b><rt>ウォッチズ</rt></ruby></span></span><span class="wd"><span class="en from"><ruby>go<rt>ゴウ</rt></ruby></span><span class="dn">↓</span><span class="en"><ruby>go<b class="plus">es</b><rt>ゴウズ</rt></ruby></span></span></span></div><div class="grp"><span class="lb"><i>◆</i><b>y</b> を <b>ies</b> に 変える</span><span class="ar">→</span><span class="ws"><span class="wd"><span class="en from"><ruby>study<rt>スタディ</rt></ruby></span><span class="dn">↓</span><span class="en"><ruby>stud<b class="plus">ies</b><rt>スタディーズ</rt></ruby></span></span><span class="wd"><span class="en from"><ruby>try<rt>トライ</rt></ruby></span><span class="dn">↓</span><span class="en"><ruby>tr<b class="plus">ies</b><rt>トライズ</rt></ruby></span></span></span></div><div class="grp"><span class="lb"><i>◆</i>とくべつ</span><span class="ar">→</span><span class="ws"><span class="wd"><span class="en from"><ruby>have<rt>ハヴ</rt></ruby></span><span class="dn">↓</span><span class="en"><ruby>has<rt>ハズ</rt></ruby></span></span></span></div></div></div>
+</section>
+<div class="foot">
+  <span class="spk">英語を押すと ゆっくり読みます</span>
+  <a class="home" href="index.html">トップ</a>
+</div>
+</div>
+<script>
+function toggleAns(btn){
+  var box = btn.closest('.q');
+  var on = box.classList.toggle('show');
+  btn.textContent = on ? '答えをかくす' : '答えを見る';
+  btn.classList.toggle('off', on);
+}
+function allAns(btn){
+  var on = !document.body.classList.contains('allon');
+  document.body.classList.toggle('allon', on);
+  document.querySelectorAll('.q').forEach(function(q){ q.classList.toggle('show', on); });
+  document.querySelectorAll('.q .abtn').forEach(function(b){
+    b.textContent = on ? '答えをかくす' : '答えを見る';
+    b.classList.toggle('off', on);
+  });
+  btn.textContent = on ? '全体の答えをかくす' : '全体の答えを見る';
+  btn.classList.toggle('off', on);
+}
+function pick(b, ok){
+  var m = b.closest('.mini');
+  m.querySelectorAll('.opt').forEach(function(x){ x.classList.remove('sel','miss'); });
+  m.classList.remove('yes','miss');
+  b.classList.add('sel');
+  if(ok){ m.classList.add('yes'); }
+  else { b.classList.add('miss'); m.classList.add('miss'); }
+}
+function toggleKanaBlock(btn){
+  var on = document.body.classList.toggle('kana');
+  document.querySelectorAll('.ksm').forEach(function(b){
+    b.textContent = on ? 'カタカナを消す' : 'カタカナ';
+    b.classList.toggle('on', on);
+  });
+}
+function mark(b){
+  b.classList.toggle('on');
+  b.closest('li').classList.toggle('wrong', b.classList.contains('on'));
+  var n = document.querySelectorAll('ol.items > li.wrong').length;
+  var c = document.getElementById('rdn'); if(c) c.textContent = n + '問';
+  var r = document.getElementById('rdbtn'); if(r) r.disabled = (n === 0);
+}
+function redo(btn){
+  var on = document.body.classList.toggle('redoing');
+  if(on){
+    document.querySelectorAll('.q').forEach(function(q){
+      q.classList.toggle('nohit', q.querySelectorAll('li.wrong').length === 0);
+    });
+  }
+  btn.textContent = on ? 'ぜんぶの問題に もどる' : 'まちがえた問題を 解き直す';
+  btn.classList.toggle('back', on);
+  var note = document.getElementById('rdnote');
+  if(note) note.textContent = on ? 'まちがえた問題だけ 出しています' : '✓ を つけてから 押そう';
+  document.querySelector('.prac').scrollIntoView({behavior:'smooth', block:'start'});
+}
+(function energyGauge(){
+  var fill = document.getElementById('gfill'), pct = document.getElementById('gpct');
+  if(!fill) return;
+  var shown = -1;
+  function update(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var r = max > 0 ? window.scrollY / max : 0;
+    var p = Math.max(0, Math.min(100, Math.round(r * 10) * 10));
+    if(p === shown) return;
+    shown = p; fill.style.height = p + '%'; pct.textContent = p + '%';
+  }
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+})();
+(function setTimer(){
+  var box = document.getElementById('clock'), pie = document.getElementById('cpie'),
+      hand = document.getElementById('chand'), lab = document.getElementById('cmin');
+  if(!box) return;
+  var FULL = 30 * 60, WARN = 20 * 60, KEY = 'hwg_timer_' + location.pathname, sec = 0;
+  try{ sec = parseInt(sessionStorage.getItem(KEY) || '0', 10) || 0; }catch(e){}
+  function sector(a){
+    if(a <= 0) return '';
+    if(a >= 359.9) a = 359.9;
+    var r = 17, c = 20, rad = a * Math.PI / 180;
+    var x = c + r * Math.sin(rad), y = c - r * Math.cos(rad);
+    return 'M' + c + ',' + c + ' L' + c + ',' + (c - r) + ' A' + r + ',' + r +
+           ' 0 ' + (a > 180 ? 1 : 0) + ',1 ' + x.toFixed(2) + ',' + y.toFixed(2) + ' Z';
+  }
+  function draw(){
+    var t = Math.min(sec, FULL);
+    pie.setAttribute('d', sector(t / FULL * 360));
+    hand.setAttribute('transform', 'rotate(' + (sec / FULL * 360) % 360 + ',20,20)');
+    lab.textContent = Math.floor(sec / 60) + '分';
+    box.classList.toggle('over', sec >= WARN);
+  }
+  draw();
+  setInterval(function(){
+    if(document.hidden) return;
+    sec++;
+    try{ sessionStorage.setItem(KEY, String(sec)); }catch(e){}
+    draw();
+  }, 1000);
+})();
+(function(){
+  if(!('speechSynthesis' in window)) return;
+  var V = null;
+  function pick(){ var vs = speechSynthesis.getVoices();
+    V = vs.filter(function(v){ return /^en/i.test(v.lang); })[0] || null; }
+  pick(); speechSynthesis.addEventListener('voiceschanged', pick);
+  document.addEventListener('click', function(e){
+    if(e.target.closest('button, a, input, label')) return;
+    var el = e.target.closest('.en');
+    if(!el) return;
+    var c = el.cloneNode(true);
+    c.querySelectorAll('rt').forEach(function(x){ x.remove(); });
+    var t = c.textContent.replace(/[（）()]/g,' ').replace(/[^\x20-\x7E]/g,' ')
+             .replace(/\s+/g,' ').trim();
+    if(!t || !/[A-Za-z]/.test(t)) return;
+    try{ speechSynthesis.cancel(); }catch(err){}
+    el.classList.add('playing');
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = (V && V.lang) || 'en-US'; if(V) u.voice = V;
+    u.rate = 0.6;
+    u.onend = u.onerror = function(){ el.classList.remove('playing'); };
+    try{ speechSynthesis.speak(u); }catch(err){ el.classList.remove('playing'); }
+  });
+})();
+</script>
+<script>
+function toggleP3(btn){
+  var open = btn.getAttribute('aria-expanded') !== 'true';
+  btn.setAttribute('aria-expanded', open);
+  btn.nextElementSibling.hidden = !open;
+  btn.querySelector('small').textContent = open ? '▲ とじる' : '▼ ひらく';
+}
+</script>
+<div id="ctest"><div class="ct-tools"><button type="button" onclick="window.print()">印刷する</button><button type="button" onclick="closeTest()">とじる</button></div><div class="ct-sheet ct-qs"><header><div><h1>Unit 6-1　チェックテスト</h1><p>三単現の s　彼は ～します　／　目安 10分</p></div><div class="ct-name">名前<i></i></div><div class="ct-score"><i></i>／100点</div></header><section><h2><b>①</b> 正しい ほうの 記号を ○で かこもう。<span>5点×4＝20点</span></h2><div class="ct-list ct-grid"><div class="ct-q"><em>(1)</em><div><div class="ja">彼は サッカーを します。</div><div class="en ct-two"><span>ア　He plays soccer.</span><span>イ　He play soccer.</span></div></div></div><div class="ct-q"><em>(2)</em><div><div class="ja">彼は 数学を 勉強します。</div><div class="en ct-two"><span>ア　He studys math.</span><span>イ　He studies math.</span></div></div></div><div class="ct-q"><em>(3)</em><div><div class="ja">彼は 犬を 飼っています。</div><div class="en ct-two"><span>ア　He haves a dog.</span><span>イ　He has a dog.</span></div></div></div><div class="ct-q"><em>(4)</em><div><div class="ja">彼は テレビを 見ます。</div><div class="en ct-two"><span>ア　He watches TV.</span><span>イ　He watchs TV.</span></div></div></div></div></section><section><h2><b>②</b> （　）に 英語を 1語 入れよう。［　］が あるときは、形を 考えて 書こう。<span>5点×6＝30点</span></h2><div class="ct-list"><div class="ct-q"><em>(1)</em><div class="ct-fill"><span class="ja">彼女は 音楽が 好きです。</span><span class="en">She （　　　　　　） music.　<small>［like］</small></span></div></div><div class="ct-q"><em>(2)</em><div class="ct-fill"><span class="ja">わたしは サッカーを します。</span><span class="en">I （　　　　　　） soccer.　<small>［play］</small></span></div></div><div class="ct-q"><em>(3)</em><div class="ct-fill"><span class="ja">マイクは 音楽が 好きです。</span><span class="en">Mike （　　　　　　） music.　<small>［like］</small></span></div></div><div class="ct-q"><em>(4)</em><div class="ct-fill"><span class="ja">あなたは 音楽が 好きです。</span><span class="en">You （　　　　　　） music.　<small>［like］</small></span></div></div><div class="ct-q"><em>(5)</em><div class="ct-fill"><span class="ja">マイクは 犬を 飼っています。</span><span class="en">Mike （　　　　　　） a dog.　<small>［have］</small></span></div></div><div class="ct-q"><em>(6)</em><div class="ct-fill"><span class="ja">彼女は 学校へ 行きます。</span><span class="en">She （　　　　　　） to school.　<small>［go］</small></span></div></div></div></section><section><h2><b>③</b> まちがいを 直して、正しい文を 書こう。<span>8点×2＝16点</span></h2><div class="ct-list"><div class="ct-q"><em>(1)</em><div><div class="ja">マイクは サッカーを します。　<span class="en">× Mike is play soccer.</span></div><div class="ct-line"></div></div></div><div class="ct-q"><em>(2)</em><div><div class="ja">彼女は 数学を 勉強します。　<span class="en">× She studys math.</span></div><div class="ct-line"></div></div></div></div></section><section><h2><b>④</b> ならべかえて、文を 書こう。（さいごに . か ? を つける）<span>8点×2＝16点</span></h2><div class="ct-list"><div class="ct-q"><em>(1)</em><div><div class="ja">彼は 音楽が 好きです。　<span class="en">（ music / He / likes ）</span></div><div class="ct-line"></div></div></div><div class="ct-q"><em>(2)</em><div><div class="ja">彼は 学校へ 行きます。　<span class="en">（ to school / goes / He ）</span></div><div class="ct-line"></div></div></div></div></section><section><h2><b>⑤</b> 日本語を 英語に しよう。<span>9点×2＝18点</span></h2><div class="ct-list"><div class="ct-q"><em>(1)</em><div><div class="ja">彼女は サッカーを します。</div><div class="ct-line"></div></div></div><div class="ct-q"><em>(2)</em><div><div class="ja">マイクは 数学を 勉強します。</div><div class="ct-line"></div></div></div></div></section></div><div class="ct-sheet ct-as"><header><div><h1>Unit 6-1　チェックテスト　解答・解説</h1><p>三単現の s　彼は ～します</p></div></header><section><h2><b>①</b> 正しい ほうの 記号を ○で かこもう<span>各5点</span></h2><table><tr><td class="ct-no">(1)</td><td class="ct-an en">ア　He plays soccer.</td><td class="ct-ex">He の ときは play に s</td></tr><tr><td class="ct-no">(2)</td><td class="ct-an en">イ　He studies math.</td><td class="ct-ex">study は studies</td></tr><tr><td class="ct-no">(3)</td><td class="ct-an en">イ　He has a dog.</td><td class="ct-ex">have は has に かわる</td></tr><tr><td class="ct-no">(4)</td><td class="ct-an en">ア　He watches TV.</td><td class="ct-ex">watch は es を つける</td></tr></table></section><section><h2><b>②</b> （　）に 英語を 1語 入れよう<span>各5点</span></h2><table><tr><td class="ct-no">(1)</td><td class="ct-an en">likes</td><td class="ct-ex">She なので s</td></tr><tr><td class="ct-no">(2)</td><td class="ct-an en">play</td><td class="ct-ex">I は そのまま</td></tr><tr><td class="ct-no">(3)</td><td class="ct-an en">likes</td><td class="ct-ex">人の名前（1人）なので s</td></tr><tr><td class="ct-no">(4)</td><td class="ct-an en">like</td><td class="ct-ex">You は そのまま</td></tr><tr><td class="ct-no">(5)</td><td class="ct-an en">has</td><td class="ct-ex">have は has</td></tr><tr><td class="ct-no">(6)</td><td class="ct-an en">goes</td><td class="ct-ex">go は es を つける</td></tr></table></section><section><h2><b>③</b> まちがいを 直して、正しい文を 書こう<span>各8点</span></h2><table><tr><td class="ct-no">(1)</td><td class="ct-an en">Mike plays soccer.</td><td class="ct-ex">is は いらない、play に s</td></tr><tr><td class="ct-no">(2)</td><td class="ct-an en">She studies math.</td><td class="ct-ex">y を ies に する</td></tr></table></section><section><h2><b>④</b> ならべかえて、文を 書こう<span>各8点</span></h2><table><tr><td class="ct-no">(1)</td><td class="ct-an en">He likes music.</td><td class="ct-ex">だれが → どうする → 何を の 順</td></tr><tr><td class="ct-no">(2)</td><td class="ct-an en">He goes to school.</td><td class="ct-ex">go は goes</td></tr></table></section><section><h2><b>⑤</b> 日本語を 英語に しよう<span>各9点</span></h2><table><tr><td class="ct-no">(1)</td><td class="ct-an en">She plays soccer.</td><td class="ct-ex">She なので plays</td></tr><tr><td class="ct-no">(2)</td><td class="ct-an en">Mike studies math.</td><td class="ct-ex">study は studies</td></tr></table></section></div></div>
+<script>
+(function(){
+  var box = document.getElementById('ctest'), page = null;
+  function fit(){ box.style.setProperty('--ctz', Math.min(1, (window.innerWidth - 16) / 764)); }
+  window.openTest = function(){
+    if(!page){ page = document.createElement('style'); page.textContent = '@page{size:A4;margin:12mm}'; }
+    document.head.appendChild(page);
+    document.body.classList.add('ct-open'); box.scrollTop = 0; fit();
+    setTimeout(function(){ window.print(); }, 400);
+  };
+  window.closeTest = function(){ document.body.classList.remove('ct-open'); if(page) page.remove(); };
+  window.addEventListener('resize', fit);
+})();
+</script>
+<style id="fitrow">
+.row.wr{flex-wrap:wrap!important;row-gap:0;}
+.row.wr>.en{white-space:normal!important;min-width:0;max-width:100%;}
+.ct-sheet .ct-line{height:7.6mm;}
+.ct-sheet .ct-fill{line-height:2.1;}
+.ct-sheet .ct-fill .en{font-size:11pt;}
+</style>
+<script id="fitjs">
+(function(){
+  function fit(){
+    document.querySelectorAll('.card .row').forEach(function(r){
+      r.classList.remove('wr');
+      if(!r.offsetParent) return;
+      var card = r.closest('.card'), limit = card.getBoundingClientRect().right - 10;
+      var over = r.scrollWidth > r.clientWidth + 1 || Array.prototype.some.call(r.children, function(c){ return c.getBoundingClientRect().right > limit; });
+      if(over) r.classList.add('wr');
+    });
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+  if(document.fonts) document.fonts.ready.then(fit);
+  document.addEventListener('click', function(){ setTimeout(fit, 30); });
+  fit();
+})();
+</script>
+</body></html>
